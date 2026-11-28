@@ -21,3 +21,8 @@
 # R8 full mode strips generic signatures from return types if not kept.
 -if interface * { @retrofit2.http.* public *** *(...); }
 -keep,allowoptimization,allowshrinking,allowobfuscation class <3>
+# WorkManager 2.9.1 keeps InputMerger subclasses but not their constructor, which R8 full mode
+# then strips. Workers fail to start, and Glance widgets (rendered in a worker) never load.
+-keepclassmembers class * extends androidx.work.InputMerger {
+    public <init>();
+}

@@ -23,10 +23,6 @@ class AttributionsProvider @Inject constructor() {
             link = "https://fonts.google.com/specimen/Open+Sans"
         ),
         AttributionItem.Attribution(
-            name = "Raleway",
-            link = "https://fonts.google.com/specimen/Raleway?query=raleway"
-        ),
-        AttributionItem.Attribution(
             name = "Nunito Sans",
             link = "https://fonts.google.com/specimen/Nunito+Sans?query=nunito"
         ),

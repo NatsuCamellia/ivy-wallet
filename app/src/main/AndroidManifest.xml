@@ -58,8 +58,10 @@
             tools:node="remove" />
 
         <receiver
-            android:name="com.ivy.widget.transaction.AddTransactionWidget"
-            android:exported="true">
+            android:name="com.ivy.widget.transaction.AddTransactionWidgetReceiver"
+            android:enabled="@bool/glance_appwidget_available"
+            android:exported="true"
+            tools:ignore="instantiatable">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -69,8 +71,10 @@
         </receiver>
 
         <receiver
-            android:name="com.ivy.widget.transaction.AddTransactionWidgetCompact"
-            android:exported="true">
+            android:name="com.ivy.widget.transaction.AddTransactionCompactWidgetReceiver"
+            android:enabled="@bool/glance_appwidget_available"
+            android:exported="true"
+            tools:ignore="instantiatable">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

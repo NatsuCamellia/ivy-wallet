@@ -1,58 +1,49 @@
 package com.ivy.widget.transaction
 
-import android.appwidget.AppWidgetManager
-import android.appwidget.AppWidgetProvider
 import android.content.Context
-import android.widget.RemoteViews
-import com.ivy.base.model.TransactionType
-import com.ivy.widgets.WidgetBase
+import androidx.annotation.Keep
+import androidx.glance.GlanceId
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import androidx.glance.appwidget.action.actionStartActivity
+import androidx.glance.appwidget.provideContent
+import com.ivy.domain.AppStarter
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
+class AddTransactionWidget(
+    private val showLabels: Boolean,
+    private val getAppStarter: () -> AppStarter,
+) : GlanceAppWidget() {
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
+        val appStarter = getAppStarter()
+        provideContent {
+            AddTransactionWidgetContent(
+                showLabels = showLabels,
+                // Start the activity directly instead of from a callback, which
+                // Android 15+ may block as a background activity launch.
+                onClick = { type -> actionStartActivity(appStarter.addTransactionStartIntent(type)) },
+            )
+        }
+    }
+}
+
+@Keep
 @AndroidEntryPoint
-class AddTransactionWidget : AppWidgetProvider() {
-
+class AddTransactionWidgetReceiver : GlanceAppWidgetReceiver() {
     @Inject
-    lateinit var widgetClick: AddTransactionWidgetClick
+    lateinit var appStarter: AppStarter
 
-    companion object {
-        fun updateBroadcast(context: Context) {
-            WidgetBase.updateBroadcast(context, AddTransactionWidget::class.java)
-        }
-    }
+    override val glanceAppWidget: GlanceAppWidget =
+        AddTransactionWidget(showLabels = true, getAppStarter = { appStarter })
+}
 
-    override fun onEnabled(context: Context) {
-        super.onEnabled(context)
-        updateBroadcast(context)
-    }
+@Keep
+@AndroidEntryPoint
+class AddTransactionCompactWidgetReceiver : GlanceAppWidgetReceiver() {
+    @Inject
+    lateinit var appStarter: AppStarter
 
-    // --------------------------- </BROADCASTS> ----------------------------------------------------
-    override fun onUpdate(
-        context: Context,
-        appWidgetManager: AppWidgetManager,
-        appWidgetIds: IntArray
-    ) {
-        for (appWidgetId in appWidgetIds) {
-            updateAppWidget(context, appWidgetManager, appWidgetId)
-        }
-    }
-
-    private fun updateAppWidget(
-        context: Context,
-        appWidgetManager: AppWidgetManager,
-        appWidgetId: Int
-    ) {
-        val rv = RemoteViews(context.packageName, R.layout.widget_add_transaction)
-
-        widgetClick.clickListener(context, rv, R.id.ivIncome, TransactionType.INCOME)
-        widgetClick.clickListener(context, rv, R.id.tvIncome, TransactionType.INCOME)
-
-        widgetClick.clickListener(context, rv, R.id.ivExpense, TransactionType.EXPENSE)
-        widgetClick.clickListener(context, rv, R.id.tvExpense, TransactionType.EXPENSE)
-
-        widgetClick.clickListener(context, rv, R.id.ivTransfer, TransactionType.TRANSFER)
-        widgetClick.clickListener(context, rv, R.id.tvTransfer, TransactionType.TRANSFER)
-
-        appWidgetManager.updateAppWidget(appWidgetId, rv)
-    }
+    override val glanceAppWidget: GlanceAppWidget =
+        AddTransactionWidget(showLabels = false, getAppStarter = { appStarter })
 }

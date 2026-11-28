@@ -45,6 +45,12 @@ git remote add upstream https://github.com/Ivy-Apps/ivy-wallet.git
 3. **If upstream had the same problem**, fix it with the smallest change that respects the behavior and
    data-format rules above.
 
+## Testing on a device
+
+Finish every on-device check on the demo build (`:app:assembleDemo`, then `scripts/check-hilt-keys.sh`; see the
+`run-app` skill). Only the demo build runs R8 and resource shrinking, so bugs such as stripped constructors show
+up there and never in the debug build.
+
 ## Existing guidelines
 
 The upstream developer guidelines still apply. Read the relevant one when you need it. **Treat these files as

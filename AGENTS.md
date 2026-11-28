@@ -60,8 +60,8 @@ read-only**; do not edit them.
 | Unit testing                                 | [`docs/guidelines/Unit-Testing.md`](docs/guidelines/Unit-Testing.md)   |
 | CI checks and how to run them locally        | [`docs/CI-Troubleshooting.md`](docs/CI-Troubleshooting.md)             |
 
-Earlier UI redesign specs and plans are archived in `docs/superpowers/`. New specs and tickets are GitHub issues
-(see **Agent skills** below).
+Earlier UI redesign specs and plans are archived in `docs/superpowers/`. New specs and tickets are local markdown
+files under `.scratch/` (see **Agent skills** below).
 
 ## Commits and PRs
 
@@ -74,7 +74,8 @@ Earlier UI redesign specs and plans are archived in `docs/superpowers/`. New spe
 
 ### Issue tracker
 
-Specs and tickets are GitHub issues on NatsuCamellia/ivy-wallet, managed with `gh`. See `docs/agents/issue-tracker.md`.
+Specs and tickets are local markdown files under `.scratch/` (kept out of git); `.scratch/PROGRESS.md` tracks where work
+stands. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

@@ -22,7 +22,7 @@ import com.ivy.navigation.PollScreen
 import com.ivy.poll.data.PollRepository
 import com.ivy.poll.data.model.PollId
 import com.ivy.ui.R
-import com.ivy.widget.transaction.AddTransactionWidgetCompact
+import com.ivy.widget.transaction.AddTransactionCompactWidgetReceiver
 import java.time.LocalDate
 import javax.inject.Inject
 
@@ -122,7 +122,7 @@ class CustomerJourneyCardsProvider @Inject constructor(
       ctaIcon = Icons.Default.Widgets,
       hasDismiss = true,
       onAction = { _, _, ivyActivity ->
-        ivyActivity.pinWidget(AddTransactionWidgetCompact::class.java)
+        ivyActivity.pinWidget(AddTransactionCompactWidgetReceiver::class.java)
       }
     )
 

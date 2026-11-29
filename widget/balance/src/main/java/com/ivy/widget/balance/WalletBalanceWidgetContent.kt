@@ -21,6 +21,7 @@ import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.RowScope
 import androidx.glance.layout.Spacer
+import androidx.glance.layout.fillMaxHeight
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
@@ -82,14 +83,14 @@ fun WalletBalanceWidgetContent(
                 onClick = onWidgetClick,
             )
             Spacer(GlanceModifier.height(if (roomy) 8.dp else 6.dp))
-            Row(GlanceModifier.fillMaxWidth()) {
+            // The buttons take the height the banner leaves, so a taller widget isn't empty.
+            Row(GlanceModifier.fillMaxWidth().defaultWeight()) {
                 AddTransactionTypes.forEachIndexed { index, type ->
                     if (index > 0) Spacer(GlanceModifier.width(8.dp))
                     AddTransactionButton(
                         type = type,
                         onClick = onAddClick(type),
-                        height = if (roomy) 44.dp else 40.dp,
-                        modifier = GlanceModifier.defaultWeight(),
+                        modifier = GlanceModifier.defaultWeight().fillMaxHeight(),
                         label = width >= ButtonLabelsMinWidth,
                         labelSize = 13.sp,
                     )

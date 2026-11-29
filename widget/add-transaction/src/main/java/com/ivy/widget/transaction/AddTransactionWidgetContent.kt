@@ -15,6 +15,7 @@ import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
+import androidx.glance.layout.fillMaxHeight
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
@@ -48,7 +49,8 @@ fun AddTransactionWidgetContent(
         effective.height.value >= LabelsMinHeight
     val narrow = size.width.value < NarrowWidth
     val padding = if (narrow) 8.dp else 12.dp
-    val buttonHeight = if (labels) 48.dp else minOf(56.dp, size.height - padding * 2)
+    // The icon would be clipped in buttons shorter than it, such as in a one-row widget.
+    val iconSize = minOf(40.dp, size.height - padding * 2)
 
     Row(
         modifier = modifier
@@ -57,21 +59,20 @@ fun AddTransactionWidgetContent(
             .cornerRadius(android.R.dimen.system_app_widget_background_radius)
             .background(GlanceTheme.colors.widgetBackground)
             .padding(padding),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
         AddTransactionTypes.forEachIndexed { index, type ->
             if (index > 0) {
                 Spacer(GlanceModifier.width(if (narrow) 6.dp else 8.dp))
             }
             Column(
-                modifier = GlanceModifier.defaultWeight(),
+                modifier = GlanceModifier.defaultWeight().fillMaxHeight(),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 AddTransactionButton(
                     type = type,
                     onClick = onClick(type),
-                    height = buttonHeight,
-                    modifier = GlanceModifier.fillMaxWidth(),
+                    modifier = GlanceModifier.fillMaxWidth().defaultWeight(),
+                    iconSize = iconSize,
                 )
                 if (labels) {
                     Spacer(GlanceModifier.height(4.dp))

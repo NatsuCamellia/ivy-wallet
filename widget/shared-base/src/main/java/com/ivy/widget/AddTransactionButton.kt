@@ -19,7 +19,6 @@ import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
-import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
@@ -63,23 +62,22 @@ private fun TransactionType.contentColor(): ColorProvider = when (this) {
 }
 
 /**
- * A tonal add-transaction button. The [label] is drawn next to the icon when given;
- * otherwise the label is only the content description.
+ * A tonal add-transaction button that fills the size [modifier] gives it. The [label] is
+ * drawn next to the icon when given; otherwise the label is only the content description.
  */
 @Composable
 fun AddTransactionButton(
     type: TransactionType,
     onClick: Action,
-    height: Dp,
     modifier: GlanceModifier = GlanceModifier,
+    iconSize: Dp = 40.dp,
     label: Boolean = false,
     labelSize: TextUnit = TextUnit.Unspecified,
 ) {
     val text = LocalContext.current.getString(type.widgetLabel())
     Row(
         modifier = modifier
-            .height(height)
-            .cornerRadius(minOf(20.dp, height / 2))
+            .cornerRadius(20.dp)
             .background(type.containerColor())
             .clickable(onClick)
             .padding(horizontal = if (label) 8.dp else 0.dp)
@@ -91,7 +89,7 @@ fun AddTransactionButton(
             provider = ImageProvider(type.widgetIcon()),
             contentDescription = null,
             // The icons keep about half of their canvas as padding.
-            modifier = GlanceModifier.size(if (label) 32.dp else minOf(40.dp, height)),
+            modifier = GlanceModifier.size(if (label) 32.dp else iconSize),
             colorFilter = ColorFilter.tint(type.contentColor()),
         )
         if (label) {

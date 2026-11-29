@@ -19,7 +19,7 @@ min-sdk = "31"
 compile-sdk = "37"
 target-sdk = "36"
 version-name = "2026.11.29"
-version-code = "210"
+version-code = "211"
 jvm-target = "21"
 
 

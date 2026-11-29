@@ -11,16 +11,17 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.glance.GlanceId
+import androidx.glance.GlanceTheme
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.currentState
 import androidx.glance.state.PreferencesGlanceStateDefinition
 import com.ivy.base.legacy.SharedPrefs
-import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.domain.AppStarter
@@ -50,6 +51,8 @@ object PrefsKey {
 class WalletBalanceWidget(
     private val getAppStarter: () -> AppStarter,
 ) : GlanceAppWidget() {
+    override val sizeMode = SizeMode.Exact
+
     @Composable
     fun formatBalance(balance: Double): String {
         val formattedBalance = remember(balance) {
@@ -62,6 +65,9 @@ class WalletBalanceWidget(
         return formattedBalance
     }
 
+    private fun signedAmount(sign: String, amount: Double, currency: String): String =
+        "${if (amount != 0.0) sign else ""}${shortenAmount(amount)} $currency"
+
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         provideContent {
             val prefs = currentState<Preferences>()
@@ -71,25 +77,20 @@ class WalletBalanceWidget(
             val income = prefs[doublePreferencesKey(PrefsKey.INCOME)] ?: 0.00
             val expense = prefs[doublePreferencesKey(PrefsKey.EXPENSE)] ?: 0.00
 
-            WalletBalanceWidgetContent(
-                appLocked = appLocked,
-                balance = formatBalance(balance),
-                currency = currency,
-                income = shortenAmount(income),
-                expense = shortenAmount(expense),
-                // Start the activity directly instead of from a callback, which
-                // Android 15+ may block as a background activity launch.
-                onIncomeClick = actionStartActivity(
-                    getAppStarter().addTransactionStartIntent(TransactionType.INCOME)
-                ),
-                onExpenseClick = actionStartActivity(
-                    getAppStarter().addTransactionStartIntent(TransactionType.EXPENSE)
-                ),
-                onTransferClick = actionStartActivity(
-                    getAppStarter().addTransactionStartIntent(TransactionType.TRANSFER)
-                ),
-                onWidgetClick = actionStartActivity(getAppStarter().defaultStartIntent()),
-            )
+            GlanceTheme {
+                WalletBalanceWidgetContent(
+                    appLocked = appLocked,
+                    balance = "${formatBalance(balance)} $currency",
+                    income = signedAmount("+", income, currency),
+                    expense = signedAmount("-", expense, currency),
+                    // Start the activity directly instead of from a callback, which
+                    // Android 15+ may block as a background activity launch.
+                    onAddClick = { type ->
+                        actionStartActivity(getAppStarter().addTransactionStartIntent(type))
+                    },
+                    onWidgetClick = actionStartActivity(getAppStarter().defaultStartIntent()),
+                )
+            }
         }
     }
 }

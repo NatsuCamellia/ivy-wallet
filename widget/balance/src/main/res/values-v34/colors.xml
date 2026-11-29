@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_balance_banner">@android:color/system_primary_fixed</color>
+    <color name="widget_balance_on_banner">@android:color/system_on_primary_fixed</color>
+    <color name="widget_balance_on_banner_variant">@android:color/system_on_primary_fixed_variant</color>
+</resources>

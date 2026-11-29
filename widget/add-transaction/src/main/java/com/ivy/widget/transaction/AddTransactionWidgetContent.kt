@@ -1,24 +1,19 @@
 package com.ivy.widget.transaction
 
-import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
-import androidx.glance.Image
-import androidx.glance.ImageProvider
+import androidx.glance.GlanceTheme
 import androidx.glance.LocalContext
+import androidx.glance.LocalSize
 import androidx.glance.action.Action
-import androidx.glance.action.clickable
+import androidx.glance.appwidget.appWidgetBackground
+import androidx.glance.appwidget.cornerRadius
 import androidx.glance.background
 import androidx.glance.layout.Alignment
-import androidx.glance.layout.Box
 import androidx.glance.layout.Column
-import androidx.glance.layout.ContentScale
 import androidx.glance.layout.Row
-import androidx.glance.layout.RowScope
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
@@ -29,15 +24,16 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider
 import com.ivy.base.model.TransactionType
-import com.ivy.ui.R
+import com.ivy.widget.AddTransactionButton
+import com.ivy.widget.AddTransactionTypes
+import com.ivy.widget.effectiveSize
+import com.ivy.widget.widgetLabel
 
-private val buttons = listOf(
-    Triple(TransactionType.INCOME, R.drawable.ic_widget_income, R.string.income),
-    Triple(TransactionType.EXPENSE, R.drawable.ic_widget_expense, R.string.expense),
-    Triple(TransactionType.TRANSFER, R.drawable.ic_widget_transfer, R.string.transfer),
-)
+// Effective size (size ÷ font scale) from which the full widget shows labels.
+private const val LabelsMinWidth = 240f
+private const val LabelsMinHeight = 96f
+private const val NarrowWidth = 180f
 
 @Composable
 fun AddTransactionWidgetContent(
@@ -45,61 +41,52 @@ fun AddTransactionWidgetContent(
     onClick: (TransactionType) -> Action,
     modifier: GlanceModifier = GlanceModifier,
 ) {
-    Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Row(
-            GlanceModifier
-                .fillMaxWidth()
-                .background(ImageProvider(R.drawable.shape_widget_background))
-                .padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            buttons.forEachIndexed { index, (type, icon, label) ->
-                if (index > 0) {
-                    Spacer(GlanceModifier.width(if (showLabels) 16.dp else 8.dp))
-                }
-                AddTransactionButton(
-                    icon = icon,
-                    label = label,
-                    showLabel = showLabels,
-                    onClick = onClick(type),
-                )
-            }
-        }
-    }
-}
+    val size = LocalSize.current
+    val effective = effectiveSize()
+    val labels = showLabels &&
+        effective.width.value >= LabelsMinWidth &&
+        effective.height.value >= LabelsMinHeight
+    val narrow = size.width.value < NarrowWidth
+    val padding = if (narrow) 8.dp else 12.dp
+    val buttonHeight = if (labels) 48.dp else minOf(56.dp, size.height - padding * 2)
 
-@Composable
-private fun RowScope.AddTransactionButton(
-    @DrawableRes icon: Int,
-    @StringRes label: Int,
-    showLabel: Boolean,
-    onClick: Action,
-) {
-    val text = LocalContext.current.getString(label)
-    Column(
-        GlanceModifier
-            .defaultWeight()
-            .clickable(onClick),
-        horizontalAlignment = Alignment.CenterHorizontally,
+    Row(
+        modifier = modifier
+            .fillMaxSize()
+            .appWidgetBackground()
+            .cornerRadius(android.R.dimen.system_app_widget_background_radius)
+            .background(GlanceTheme.colors.widgetBackground)
+            .padding(padding),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Scales down when the widget is too narrow for 48dp, like the old fitCenter ImageView.
-        Image(
-            modifier = GlanceModifier.fillMaxWidth().height(48.dp),
-            provider = ImageProvider(icon),
-            contentDescription = text,
-            contentScale = ContentScale.Fit,
-        )
-        if (showLabel) {
-            Spacer(GlanceModifier.height(10.dp))
-            Text(
-                text = text,
-                style = TextStyle(
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = ColorProvider(Color.White),
-                    textAlign = TextAlign.Center,
-                ),
-            )
+        AddTransactionTypes.forEachIndexed { index, type ->
+            if (index > 0) {
+                Spacer(GlanceModifier.width(if (narrow) 6.dp else 8.dp))
+            }
+            Column(
+                modifier = GlanceModifier.defaultWeight(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                AddTransactionButton(
+                    type = type,
+                    onClick = onClick(type),
+                    height = buttonHeight,
+                    modifier = GlanceModifier.fillMaxWidth(),
+                )
+                if (labels) {
+                    Spacer(GlanceModifier.height(4.dp))
+                    Text(
+                        text = LocalContext.current.getString(type.widgetLabel()),
+                        maxLines = 1,
+                        style = TextStyle(
+                            color = GlanceTheme.colors.onSurfaceVariant,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            textAlign = TextAlign.Center,
+                        ),
+                    )
+                }
+            }
         }
     }
 }

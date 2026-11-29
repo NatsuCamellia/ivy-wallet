@@ -46,6 +46,8 @@ import com.ivy.ui.time.TimeFormatter
 import com.ivy.ui.time.impl.DateTimePicker
 import com.ivy.wallet.ui.applocked.AppLockedScreen
 import com.ivy.widget.balance.WalletBalanceWidgetReceiver
+import com.ivy.widget.transaction.AddTransactionCompactWidgetReceiver
+import com.ivy.widget.transaction.AddTransactionWidgetReceiver
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -135,6 +137,9 @@ class RootActivity : AppCompatActivity(), RootScreen {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setupDatePicker()
         setupTimePicker()
+        // Re-render so the widgets pick up font scale changes, which send no broadcast.
+        AddTransactionWidgetReceiver.updateBroadcast(this)
+        AddTransactionCompactWidgetReceiver.updateBroadcast(this)
         WalletBalanceWidgetReceiver.updateBroadcast(this)
     }
 

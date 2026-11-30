@@ -109,6 +109,23 @@ android {
     }
 }
 
+// The Android 17 lock screen clips a widget to the view whose ID equals SystemUI's own
+// R.id.background (a low 0x7f0a entry) instead of android.R.id.background. Pinning Glance's view
+// IDs above the app's other IDs keeps them from matching it. aapt2 needs the variant's package.
+androidComponents {
+    onVariants { variant ->
+        val packageName = variant.applicationId.get()
+        val stableIds = layout.buildDirectory.file("glance-stable-ids/${variant.name}.txt").get().asFile
+        stableIds.parentFile.mkdirs()
+        stableIds.writeText(
+            file("glance-stable-ids.txt").readLines()
+                .filter { it.isNotBlank() }
+                .joinToString(separator = "\n", postfix = "\n") { "$packageName:$it" }
+        )
+        variant.androidResources.aaptAdditionalParameters.addAll("--stable-ids", stableIds.path)
+    }
+}
+
 dependencies {
     implementation(projects.feature.attributions)
     implementation(projects.feature.balance)

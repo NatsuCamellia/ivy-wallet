@@ -3,13 +3,14 @@
 ## About this repository
 
 This is a personal fork of [Ivy Wallet](https://github.com/Ivy-Apps/ivy-wallet).
-Upstream has not been maintained since Nov 2024. The purpose of this fork is to **redesign the UI**
-(Material 3 Expressive). Everything else should stay as close to upstream as possible.
+Upstream has not been maintained since Nov 2024. The main purpose of this fork is to **redesign the UI**
+(Material 3 Expressive), and behavior may change along the way. The one hard constraint is data compatibility
+with upstream.
 
 | Area         | Rule                                                                                                                                                 |
 |--------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
 | UI           | Free to change. This is what the fork is for.                                                                                                        |
-| Behavior     | Preserve upstream behavior as much as possible. Do not change business logic, calculations, or user flows unless the task explicitly asks for it.   |
+| Behavior     | Free to change. Upstream's business logic, calculations, and user flows are a reference, not a constraint.                                          |
 | Data formats | **Must never change.** No exceptions.                                                                                                                |
 
 "Data formats" includes at least:
@@ -42,8 +43,8 @@ git remote add upstream https://github.com/Ivy-Apps/ivy-wallet.git
 2. **If upstream did not have the problem**, the fork introduced it. Follow upstream's original approach as
    closely as possible rather than inventing a new one. Reverting the fork's changes (fully or partially) is
    allowed; say in the commit message which fork commit is being reverted and why.
-3. **If upstream had the same problem**, fix it with the smallest change that respects the behavior and
-   data-format rules above.
+3. **If upstream had the same problem**, fix it with the smallest change that respects the data-format
+   rules above.
 
 ## Testing on a device
 

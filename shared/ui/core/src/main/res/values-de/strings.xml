@@ -8,8 +8,6 @@
     <string name="app_locked">APP GESPERRT</string>
     <string name="authenticate_text">Authentifizieren, um die App zu öffnen</string>
     <string name="unlock">Entsperren</string>
-    <string name="current_balance">AKTUELLE BILANZ</string>
-    <string name="balance_after_payments">BILANZ NACH GEPLANTEN ZAHLUNGEN</string>
     <string name="connect">Verbinden</string>
     <string name="sync_transactions">Transaktionen synchronisieren</string>
     <string name="syncing_transactions">Transaktionen werden synchronisiert…</string>

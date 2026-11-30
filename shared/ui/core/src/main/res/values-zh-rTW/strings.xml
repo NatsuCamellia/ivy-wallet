@@ -13,8 +13,6 @@
     <string name="app_locked">應用程式已鎖定</string>
     <string name="authenticate_text">驗證進入應用程式</string>
     <string name="unlock">解鎖</string>
-    <string name="current_balance">當前餘額</string>
-    <string name="balance_after_payments">預定交易後的餘額</string>
     <string name="connect">連接</string>
     <string name="sync_transactions">同步交易</string>
     <string name="syncing_transactions">正在同步交易…</string>
@@ -499,4 +497,21 @@
     <string name="due_title">待處理</string>
     <string name="due_show_all">顯示全部 (%1$d)</string>
     <string name="due_show_less">收合</string>
+    <string name="net_worth_title">淨資產</string>
+    <string name="net_worth_current">目前淨資產</string>
+    <string name="net_worth_range_1m">1個月</string>
+    <string name="net_worth_range_3m">3個月</string>
+    <string name="net_worth_range_6m">6個月</string>
+    <string name="net_worth_range_1y">1年</string>
+    <string name="net_worth_range_all">全部</string>
+    <string name="net_worth_past_1m">近 1 個月</string>
+    <string name="net_worth_past_3m">近 3 個月</string>
+    <string name="net_worth_past_6m">近 6 個月</string>
+    <string name="net_worth_past_1y">近 1 年</string>
+    <string name="net_worth_all_time">全部期間</string>
+    <string name="net_worth_since">自 %1$s 起</string>
+    <string name="net_worth_exchange_note">以目前匯率換算</string>
+    <string name="net_worth_monthly_change">每月變化</string>
+    <string name="net_worth_empty">新增交易後就能看到淨資產走勢。</string>
+    <string name="net_worth_chart_description">%1$s：從 %2$s 變為 %3$s</string>
 </resources>

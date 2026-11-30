@@ -8,8 +8,6 @@
     <string name="app_locked">ЗАКЛЮЧЕН</string>
     <string name="authenticate_text">Отключете, за влизане</string>
     <string name="unlock">Отключи</string>
-    <string name="current_balance">СЕГАШЕН БАЛАНС</string>
-    <string name="balance_after_payments">БАЛАНС СЛЕД ПЛАНИРАНИ</string>
     <string name="connect">Свързване</string>
     <string name="sync_transactions">Синхронизация</string>
     <string name="syncing_transactions">Синхронизиране…</string>

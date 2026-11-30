@@ -8,8 +8,6 @@
     <string name="app_locked">ಅಪ್ಲಿಕೇಶನ್ ಲಾಕ್ ಆಗಿದೆ</string>
     <string name="authenticate_text">ಅಪ್ಲಿಕೇಶನ್ ಬಳಸಲು ಪ್ರಮಾಣೀಕರಿಸಿ</string>
     <string name="unlock">ತೆಗೆ</string>
-    <string name="current_balance">ಪ್ರಸ್ತುತ ಮೊತ್ತ</string>
-    <string name="balance_after_payments">ಯೋಜಿತ ಪಾವತಿಗಳ ನಂತರದ ಮೊತ್ತ</string>
     <string name="connect">ಸೇರಿಸು</string>
     <string name="sync_transactions">ವಹಿವಾಟುಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಿ</string>
     <string name="syncing_transactions">ವಹಿವಾಟುಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ…</string>

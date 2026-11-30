@@ -8,8 +8,6 @@
     <string name="total">कुल: %1$s %2$s</string>
     <string name="authenticate_text">ऐप में प्रवेश करने के लिए प्रमाणित करें</string>
     <string name="unlock">खोले</string>
-    <string name="current_balance">वर्तमान राशि</string>
-    <string name="balance_after_payments">नियोजित भुगतान के बाद शेष राशि</string>
     <string name="connect">जोड़े</string>
     <string name="sync_transactions">ट्रांज़ैक्शन सिंक करे</string>
     <string name="syncing_transactions">ट्रांज़ैक्शन सिंक हो रहे हैं</string>

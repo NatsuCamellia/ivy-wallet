@@ -4,113 +4,104 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableDoubleStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
+import com.ivy.legacy.IvyWalletCtx
+import com.ivy.legacy.domain.action.wallet.NetWorthHistory
+import com.ivy.legacy.domain.action.wallet.NetWorthHistoryUseCase
 import com.ivy.ui.ComposeViewModel
-import com.ivy.legacy.data.model.TimePeriod
-import com.ivy.legacy.utils.ioThread
 import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
-import com.ivy.wallet.domain.action.wallet.CalcWalletBalanceAct
-import com.ivy.wallet.domain.deprecated.logic.PlannedPaymentsLogic
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.YearMonth
 import javax.inject.Inject
+
+private const val MonthsShown = 6
 
 @Stable
 @HiltViewModel
 class BalanceViewModel @Inject constructor(
-    private val plannedPaymentsLogic: PlannedPaymentsLogic,
-    private val ivyContext: com.ivy.legacy.IvyWalletCtx,
+    private val ivyContext: IvyWalletCtx,
     private val baseCurrencyAct: BaseCurrencyAct,
-    private val calcWalletBalanceAct: CalcWalletBalanceAct,
+    private val netWorthHistoryUseCase: NetWorthHistoryUseCase,
     private val timeProvider: TimeProvider,
     private val timeConverter: TimeConverter,
 ) : ComposeViewModel<BalanceState, BalanceEvent>() {
 
-    private var period by mutableStateOf(ivyContext.selectedPeriod)
-    private var baseCurrencyCode by mutableStateOf("")
-    private var currentBalance by mutableDoubleStateOf(0.0)
-    private var plannedPaymentsAmount by mutableDoubleStateOf(0.0)
-    private var balanceAfterPlannedPayments by mutableDoubleStateOf(0.0)
-    private var numberOfMonthsAhead by mutableIntStateOf(1)
+    private var state by mutableStateOf<BalanceState>(BalanceState.Loading)
+    private var range = NetWorthRange.Year1
+    private var currency = ""
+    private var history: NetWorthHistory? = null
+    private var job: Job? = null
 
     @Composable
     override fun uiState(): BalanceState {
         LaunchedEffect(Unit) {
             start()
         }
-
-        return BalanceState(
-            period = period,
-            balanceAfterPlannedPayments = balanceAfterPlannedPayments,
-            currentBalance = currentBalance,
-            baseCurrencyCode = baseCurrencyCode,
-            plannedPaymentsAmount = plannedPaymentsAmount
-        )
+        return state
     }
 
     override fun onEvent(event: BalanceEvent) {
         when (event) {
-            is BalanceEvent.OnNextMonth -> nextMonth()
-            is BalanceEvent.OnSetPeriod -> setTimePeriod(event.timePeriod)
-            is BalanceEvent.OnPreviousMonth -> previousMonth()
-        }
-    }
-
-    private fun start(
-        timePeriod: TimePeriod = ivyContext.selectedPeriod
-    ) {
-        viewModelScope.launch {
-            baseCurrencyCode = baseCurrencyAct(Unit)
-            period = timePeriod
-
-            currentBalance = calcWalletBalanceAct(
-                CalcWalletBalanceAct.Input(baseCurrencyCode)
-            ).toDouble()
-
-            plannedPaymentsAmount = ioThread {
-                plannedPaymentsLogic.plannedPaymentsAmountFor(
-                    timePeriod.toRange(ivyContext.startDayOfMonth, timeConverter, timeProvider)
-                    // + positive if Income > Expenses else - negative
-                ) * if (numberOfMonthsAhead >= 0) {
-                    numberOfMonthsAhead.toDouble()
-                } else {
-                    1.0
-                }
+            is BalanceEvent.OnRangeSelected -> {
+                range = event.range
+                job?.cancel()
+                job = viewModelScope.launch { refresh() }
             }
-            balanceAfterPlannedPayments =
-                currentBalance + plannedPaymentsAmount
         }
     }
 
-    private fun setTimePeriod(timePeriod: TimePeriod) {
-        start(timePeriod = timePeriod)
-    }
-
-    private fun nextMonth() {
-        val month = period.month
-        val year = period.year ?: com.ivy.legacy.utils.dateNowUTC().year
-        numberOfMonthsAhead += 1
-        if (month != null) {
-            start(
-                timePeriod = month.incrementMonthPeriod(ivyContext, 1L, year = year)
-            )
+    private fun start() {
+        job?.cancel()
+        job = viewModelScope.launch {
+            currency = baseCurrencyAct(Unit)
+            history = netWorthHistoryUseCase.load(currency)
+            refresh()
         }
     }
 
-    private fun previousMonth() {
-        val month = period.month
-        val year = period.year ?: com.ivy.legacy.utils.dateNowUTC().year
-        numberOfMonthsAhead -= 1
-        if (month != null) {
-            start(
-                timePeriod = month.incrementMonthPeriod(ivyContext, -1L, year = year)
-            )
+    private suspend fun refresh() {
+        val history = history ?: return
+        val firstTime = history.firstTransactionTime
+        state = if (firstTime == null) {
+            BalanceState.Empty
+        } else {
+            withContext(Dispatchers.Default) { content(history, firstTime) }
         }
     }
+
+    @Suppress("DEPRECATION")
+    private suspend fun content(history: NetWorthHistory, firstTime: Instant): BalanceState.Content {
+        val today = timeProvider.localDateNow()
+        val firstDay = with(timeConverter) { firstTime.toLocalDate() }
+        val startDayOfMonth = ivyContext.startDayOfMonth
+        val points = netWorthSampleDates(range, today, firstDay, startDayOfMonth).map {
+            NetWorthPoint(date = it, value = history.valueAt(it.endOfDay()))
+        }
+        val months = monthPeriods(today, firstDay, startDayOfMonth, limit = MonthsShown).map { period ->
+            val value = history.valueAt(period.end.endOfDay())
+            val before = history.valueAt(period.start.minusDays(1).endOfDay())
+            MonthChange(month = YearMonth.from(period.start), value = value, change = value - before)
+        }
+        return BalanceState.Content(
+            currency = currency,
+            range = range,
+            points = points.toImmutableList(),
+            months = months.toImmutableList(),
+            showExchangeNote = history.hasForeignCurrency,
+        )
+    }
+
+    private fun LocalDate.endOfDay(): Instant = with(timeConverter) { atTime(LocalTime.MAX).toUTC() }
 }

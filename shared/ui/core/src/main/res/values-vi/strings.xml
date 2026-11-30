@@ -8,8 +8,6 @@
     <string name="app_locked">ỨNG DỤNG ĐÃ KHÓA</string>
     <string name="authenticate_text">Xác thực để vào ứng dụng</string>
     <string name="unlock">Mở khóa</string>
-    <string name="current_balance">SỐ DƯ HIỆN TẠI</string>
-    <string name="balance_after_payments">SỐ DƯ SAU THANH TOÁN</string>
     <string name="connect">Kết nối</string>
     <string name="sync_transactions">Đồng bộ hóa giao dịch</string>
     <string name="syncing_transactions">Đang đồng bộ giao dịch…</string>

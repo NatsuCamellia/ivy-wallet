@@ -10,7 +10,7 @@ class NetWorthSamplingTest {
     @Test
     fun `1M samples every day up to today`() {
         // When
-        val dates = netWorthSampleDates(NetWorthRange.Month1, TODAY, firstDay = LONG_AGO, startDayOfMonth = 1)
+        val dates = netWorthSampleDates(NetWorthRange.Month1, TODAY, firstDay = LONG_AGO)
 
         // Then
         dates.first() shouldBe LocalDate.of(2026, 10, 30)
@@ -21,7 +21,7 @@ class NetWorthSamplingTest {
     @Test
     fun `1Y samples every week ending today`() {
         // When
-        val dates = netWorthSampleDates(NetWorthRange.Year1, TODAY, firstDay = LONG_AGO, startDayOfMonth = 1)
+        val dates = netWorthSampleDates(NetWorthRange.Year1, TODAY, firstDay = LONG_AGO)
 
         // Then
         dates.last() shouldBe TODAY
@@ -35,7 +35,7 @@ class NetWorthSamplingTest {
         val firstDay = LocalDate.of(2026, 10, 3)
 
         // When
-        val dates = netWorthSampleDates(NetWorthRange.Year1, TODAY, firstDay, startDayOfMonth = 1)
+        val dates = netWorthSampleDates(NetWorthRange.Year1, TODAY, firstDay)
 
         // Then
         dates.first() shouldBe firstDay
@@ -43,21 +43,27 @@ class NetWorthSamplingTest {
     }
 
     @Test
-    fun `All samples month-period ends that follow the start day of month`() {
+    fun `6M samples every day`() {
         // When
-        val dates = netWorthSampleDates(
-            NetWorthRange.All,
-            TODAY,
-            firstDay = LocalDate.of(2026, 8, 30),
-            startDayOfMonth = 25,
-        )
+        val dates = netWorthSampleDates(NetWorthRange.Month6, TODAY, firstDay = LONG_AGO)
+
+        // Then
+        dates.first() shouldBe LocalDate.of(2026, 5, 30)
+        dates.zipWithNext { a, b -> b.toEpochDay() - a.toEpochDay() }.toSet() shouldBe setOf(1L)
+    }
+
+    @Test
+    fun `All samples every week back to the first transaction`() {
+        // When
+        val dates = netWorthSampleDates(NetWorthRange.All, TODAY, firstDay = LocalDate.of(2026, 10, 30))
 
         // Then
         dates shouldContainExactly listOf(
-            LocalDate.of(2026, 8, 30),
-            LocalDate.of(2026, 9, 24),
-            LocalDate.of(2026, 10, 24),
-            LocalDate.of(2026, 11, 24),
+            LocalDate.of(2026, 10, 30),
+            LocalDate.of(2026, 11, 2),
+            LocalDate.of(2026, 11, 9),
+            LocalDate.of(2026, 11, 16),
+            LocalDate.of(2026, 11, 23),
             TODAY,
         )
     }

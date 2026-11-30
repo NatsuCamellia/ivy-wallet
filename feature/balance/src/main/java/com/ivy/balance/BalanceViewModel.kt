@@ -26,8 +26,6 @@ import java.time.LocalTime
 import java.time.YearMonth
 import javax.inject.Inject
 
-private const val MonthsShown = 6
-
 @Stable
 @HiltViewModel
 class BalanceViewModel @Inject constructor(
@@ -86,10 +84,10 @@ class BalanceViewModel @Inject constructor(
         val today = timeProvider.localDateNow()
         val firstDay = with(timeConverter) { firstTime.toLocalDate() }
         val startDayOfMonth = ivyContext.startDayOfMonth
-        val points = netWorthSampleDates(range, today, firstDay, startDayOfMonth).map {
+        val points = netWorthSampleDates(range, today, firstDay).map {
             NetWorthPoint(date = it, value = history.valueAt(it.endOfDay()))
         }
-        val months = monthPeriods(today, firstDay, startDayOfMonth, limit = MonthsShown).map { period ->
+        val months = monthPeriods(today, firstDay, startDayOfMonth).map { period ->
             val value = history.valueAt(period.end.endOfDay())
             val before = history.valueAt(period.start.minusDays(1).endOfDay())
             MonthChange(month = YearMonth.from(period.start), value = value, change = value - before)

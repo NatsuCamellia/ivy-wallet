@@ -14,11 +14,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.TrendingDown
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
@@ -139,6 +139,38 @@ private fun Content(
     modifier: Modifier = Modifier,
 ) {
     var scrubIndex by remember(state.points) { mutableStateOf<Int?>(null) }
+    val formats = rememberDateFormats()
+
+    LazyColumn(modifier = modifier.fillMaxSize()) {
+        item(key = "chart") {
+            ChartSection(
+                state = state,
+                scrubIndex = scrubIndex,
+                onScrub = { scrubIndex = it },
+                onEvent = onEvent,
+            )
+        }
+        item(key = "monthsHeader") { MonthListHeader() }
+        itemsIndexed(state.months, key = { _, month -> month.month.toString() }) { index, month ->
+            MonthRow(
+                month = month,
+                currency = state.currency,
+                label = formats.monthYear.format(month.month),
+                shape = segmentedShape(index, state.months.size),
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 2.dp),
+            )
+        }
+        item(key = "bottom") { Spacer(Modifier.height(24.dp)) }
+    }
+}
+
+@Composable
+private fun ChartSection(
+    state: BalanceState.Content,
+    scrubIndex: Int?,
+    onScrub: (Int?) -> Unit,
+    onEvent: (BalanceEvent) -> Unit,
+) {
     val values = remember(state.points) { state.points.map { it.value }.toImmutableList() }
     val formats = rememberDateFormats()
     val first = state.points.first()
@@ -147,7 +179,7 @@ private fun Content(
     val axisFormat = if (state.range == NetWorthRange.All) formats.month else formats.day
     val rangeLabel = stringResource(state.range.pastLabel())
 
-    Column(modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+    Column {
         Hero(
             label = if (scrubIndex != null) {
                 formats.full.format(active.date)
@@ -167,7 +199,7 @@ private fun Content(
         NetWorthChart(
             values = values,
             scrubIndex = scrubIndex,
-            onScrub = { scrubIndex = it },
+            onScrub = onScrub,
             contentDescription = stringResource(
                 R.string.net_worth_chart_description,
                 rangeLabel,
@@ -188,8 +220,6 @@ private fun Content(
             selected = state.range,
             onSelect = { onEvent(BalanceEvent.OnRangeSelected(it)) },
         )
-        MonthList(months = state.months, currency = state.currency, format = formats.monthYear)
-        Spacer(Modifier.height(24.dp))
     }
 }
 
@@ -356,31 +386,13 @@ private fun RangeButtons(
 }
 
 @Composable
-private fun MonthList(
-    months: ImmutableList<MonthChange>,
-    currency: String,
-    format: DateTimeFormatter,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier.padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        Text(
-            text = stringResource(R.string.net_worth_monthly_change),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 6.dp),
-        )
-        months.forEachIndexed { index, month ->
-            MonthRow(
-                month = month,
-                currency = currency,
-                label = format.format(month.month),
-                shape = segmentedShape(index, months.size),
-            )
-        }
-    }
+private fun MonthListHeader(modifier: Modifier = Modifier) {
+    Text(
+        text = stringResource(R.string.net_worth_monthly_change),
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = modifier.padding(start = 24.dp, top = 8.dp, bottom = 8.dp),
+    )
 }
 
 @Composable

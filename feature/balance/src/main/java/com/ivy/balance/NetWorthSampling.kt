@@ -18,21 +18,19 @@ data class MonthPeriod(val start: LocalDate, val end: LocalDate)
 private const val DaysPerWeek = 7L
 
 /**
- * The dates the chart samples for [range], oldest first, ending [today]. Daily for 1M/3M, weekly
- * for 6M/1Y, at each month-period end for All. Dates before [firstDay] are dropped and [firstDay]
- * becomes the first point, so the line starts at the first transaction.
+ * The dates the chart samples for [range], oldest first, ending [today]. Daily for 1M/3M/6M, weekly
+ * for 1Y/All. Dates before [firstDay] are dropped and [firstDay] becomes the first point, so the
+ * line starts at the first transaction.
  */
 fun netWorthSampleDates(
     range: NetWorthRange,
     today: LocalDate,
     firstDay: LocalDate,
-    startDayOfMonth: Int,
 ): List<LocalDate> {
     val rangeStart = range.months?.let(today::minusMonths) ?: firstDay
     val dates = when (range) {
-        NetWorthRange.Month1, NetWorthRange.Month3 -> daily(from = rangeStart, to = today)
-        NetWorthRange.Month6, NetWorthRange.Year1 -> weekly(from = rangeStart, to = today)
-        NetWorthRange.All -> monthPeriods(today, firstDay, startDayOfMonth).map { it.end }.reversed()
+        NetWorthRange.Month1, NetWorthRange.Month3, NetWorthRange.Month6 -> daily(from = rangeStart, to = today)
+        NetWorthRange.Year1, NetWorthRange.All -> weekly(from = rangeStart, to = today)
     }.filter { !it.isBefore(firstDay) }
     val startsLate = firstDay.isAfter(rangeStart) || range == NetWorthRange.All
     return if (startsLate && dates.firstOrNull() != firstDay && !firstDay.isAfter(today)) {

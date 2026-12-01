@@ -92,7 +92,6 @@ Make sure to check out our short **[Developer Guidelines 🏗️](docs/Guideline
 - [GitHub Actions](https://github.com/Ivy-Apps/ivy-wallet/actions) (CI/CD)
 
 ### Other
-- [Firebase Crashlytics](https://firebase.google.com/products/crashlytics) (stability monitoring)
 - [Timber](https://github.com/JakeWharton/timber) (logging)
 - [Detekt](https://github.com/detekt/detekt) (linter)
 - [Ktlint](https://github.com/pinterest/ktlint) (linter)

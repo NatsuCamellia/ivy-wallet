@@ -31,7 +31,7 @@ Before|After
 - ...
 - ...
 
-## Does this PR close any GitHub issues? (do not delete)
+## Does this PR close any GitHub issues?
 
 - Closes #{ISSUE_NUMBER}
 
@@ -40,7 +40,7 @@ Before|After
 <!--💡 Tip: Multiple issues:
 - Closes #{ISSUE_NUMBER_1}, closes #{ISSUE_NUMBER_2}, closes #{ISSUE_NUMBER_3}
 -->
-<!-- If the PR doesn't close any GitHub issues, type "Closes N/A" to pass the CI check. -->
+<!-- Delete this section if the PR doesn't close any GitHub issues. -->
 
 ## Troubleshooting GitHub Actions (CI) failures ❌
 Pull request checks failing? Read our [CI Troubleshooting guide](https://github.com/Ivy-Apps/ivy-wallet/blob/main/docs/CI-Troubleshooting.md).

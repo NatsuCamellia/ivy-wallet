@@ -1,0 +1,41 @@
+name: Prepare release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump_version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bump the version in libs.versions.toml
+        run: |
+          VERSION_FILE="gradle/libs.versions.toml"
+          VERSION_NAME=$(date +'%Y.%m.%d')
+          VERSION_CODE=$(grep 'version-code =' $VERSION_FILE | awk -F'=' '{print $2}' | tr -d ' "')
+          VERSION_CODE=$((VERSION_CODE + 1))
+
+          sed -i "s/version-name = \".*\"/version-name = \"$VERSION_NAME\"/" $VERSION_FILE
+          sed -i "s/version-code = \".*\"/version-code = \"$VERSION_CODE\"/" $VERSION_FILE
+
+          echo "VERSION_NAME=$VERSION_NAME" >> $GITHUB_ENV
+          echo "VERSION_CODE=$VERSION_CODE" >> $GITHUB_ENV
+          echo "BRANCH_NAME=release-$(date +'%Y%m%d%H%M%S')" >> $GITHUB_ENV
+
+      - name: Open the release PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: release v${{ env.VERSION_NAME }} (${{ env.VERSION_CODE }})"
+          title: "chore: release v${{ env.VERSION_NAME }} (${{ env.VERSION_CODE }})"
+          body: "Bumps version-name to ${{ env.VERSION_NAME }} and version-code to ${{ env.VERSION_CODE }}. Merging it publishes the release."
+          base: main
+          branch: ${{ env.BRANCH_NAME }}
+          author: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          committer: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          delete-branch: true

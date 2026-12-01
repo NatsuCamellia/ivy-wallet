@@ -49,8 +49,10 @@ git remote add upstream https://github.com/Ivy-Apps/ivy-wallet.git
 ## Testing on a device
 
 Finish every on-device check on the demo build (`:app:assembleDemo`, then `scripts/check-hilt-keys.sh`; see the
-`run-app` skill). Only the demo build runs R8 and resource shrinking, so bugs such as stripped constructors show
-up there and never in the debug build.
+`run-app` skill). Demo is the release build (R8 and resource shrinking) signed with the debug key, so bugs such as
+stripped constructors show up there and never in the debug build. It installs as `net.natsucamellia.ivywallet.debug`,
+beside the published app; import a backup to test with real data. The release key lives only in GitHub Secrets, so
+only the `Release` workflow builds `release`.
 
 ## Existing guidelines
 

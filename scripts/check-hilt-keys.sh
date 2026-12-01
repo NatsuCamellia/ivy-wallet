@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: scripts/check-hilt-keys.sh [variant]   (default: release, the variant the demo build uses)
+# Usage: scripts/check-hilt-keys.sh [variant]   (default: release, the variant demo libraries use)
 # Fails when a module of an @HiltViewModel has no generated Hilt classes for it in its build directory. An APK
 # built from such a tree starts, but the screen of that ViewModel crashes with "Cannot create an instance of
 # class ..." because Hilt cannot find the ViewModel. Two KSP tasks that ran in parallel did that (see

@@ -13,8 +13,6 @@
     <string name="app_locked">APP LOCKED</string>
     <string name="authenticate_text">Authenticate to enter the app</string>
     <string name="unlock">Unlock</string>
-    <string name="current_balance">Current balance</string>
-    <string name="balance_after_payments">Balance after planned payments</string>
     <string name="connect">Connect</string>
     <string name="sync_transactions">Sync transactions</string>
     <string name="syncing_transactions">Syncing transactions…</string>
@@ -557,9 +555,25 @@
     <string name="no_exchange_rates_description">Rates appear once they sync. You can also add one with Add rate.</string>
     <string name="no_exchange_rates_match">No matches</string>
     <string name="no_exchange_rates_for_search">No currency matches your search.</string>
-    <string name="balance_title">Balance</string>
     <string name="type_filter_all">All</string>
     <string name="due_title">Due</string>
     <string name="due_show_all">Show all (%1$d)</string>
     <string name="due_show_less">Show less</string>
+    <string name="net_worth_title">Net worth</string>
+    <string name="net_worth_current">Current net worth</string>
+    <string name="net_worth_range_1m">1M</string>
+    <string name="net_worth_range_3m">3M</string>
+    <string name="net_worth_range_6m">6M</string>
+    <string name="net_worth_range_1y">1Y</string>
+    <string name="net_worth_range_all">All</string>
+    <string name="net_worth_past_1m">Past month</string>
+    <string name="net_worth_past_3m">Past 3 months</string>
+    <string name="net_worth_past_6m">Past 6 months</string>
+    <string name="net_worth_past_1y">Past year</string>
+    <string name="net_worth_all_time">All time</string>
+    <string name="net_worth_since">Since %1$s</string>
+    <string name="net_worth_exchange_note">Converted at current exchange rates</string>
+    <string name="net_worth_monthly_change">Monthly change</string>
+    <string name="net_worth_empty">Add a transaction to see your net worth over time.</string>
+    <string name="net_worth_chart_description">%1$s: from %2$s to %3$s</string>
 </resources>

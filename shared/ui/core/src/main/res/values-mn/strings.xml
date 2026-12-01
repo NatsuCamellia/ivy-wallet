@@ -8,8 +8,6 @@
     <string name="app_locked">АПП ТҮГЖИГДСЭН</string>
     <string name="authenticate_text">Түгжээ тайлж нэвтрэнэ үү</string>
     <string name="unlock">Онгойлгох</string>
-    <string name="current_balance">ОДООГИЙН ҮЛДЭГДЭЛ</string>
-    <string name="balance_after_payments">ТӨЛӨВЛӨГӨӨТ ГҮЙЛГЭЭНИЙ ДАРААХ ҮЛДЭГДЭЛ</string>
     <string name="connect">Холбох</string>
     <string name="sync_transactions">Гүйлгээнүүд татах</string>
     <string name="syncing_transactions">Гүйлгээнүүд татаж байна…</string>

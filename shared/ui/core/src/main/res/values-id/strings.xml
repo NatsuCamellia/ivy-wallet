@@ -8,8 +8,6 @@
     <string name="app_locked">APLIKASI TERKUNCI</string>
     <string name="authenticate_text">Autentikasi untuk masuk ke aplikasi</string>
     <string name="unlock">Buka kunci</string>
-    <string name="current_balance">SALDO SAAT INI</string>
-    <string name="balance_after_payments">SALDO SETELAH PEMBAYARAN TERENCANA</string>
     <string name="connect">Hubungkan</string>
     <string name="sync_transactions">Sinkronkan transaksi</string>
     <string name="syncing_transactions">Menyinkronkan transaksi...</string>

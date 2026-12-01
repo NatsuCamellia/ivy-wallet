@@ -8,8 +8,6 @@
     <string name="app_locked">应用已锁定</string>
     <string name="authenticate_text">验证以进入应用</string>
     <string name="unlock">解锁</string>
-    <string name="current_balance">当前余额</string>
-    <string name="balance_after_payments">计划支付后余额</string>
     <string name="connect">连接</string>
     <string name="sync_transactions">同步交易</string>
     <string name="syncing_transactions">正在同步交易...</string>

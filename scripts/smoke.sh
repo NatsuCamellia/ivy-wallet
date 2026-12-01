@@ -1975,32 +1975,39 @@ flow_exchange_rates() {
   return 0
 }
 
-# Home (seeds the smokecoffee expense of flow_add_expense when needed): the balance opens the Balance screen with the back
-# button, the period row and the current / planned / after-planned amounts; Next and Previous change the period, back
-# returns to Home.
+# Home (seeds the smokecoffee expense of flow_add_expense when needed): the balance opens the Net worth screen with the
+# back button, hero and range buttons; 1M and All switch the range, a long-press drag on the chart scrubs (the hero shows
+# a date instead of "Current net worth") and releasing restores it, the monthly list is below, back returns to Home.
 flow_balance() {
   ensure_seed || return 1
   dump || return 1
   has text exact "Cashflow" || has any sub "Cashflow" || { log "home balance missing"; return 1; }
   tap_node text sub " USD" 0 || return 1
-  wait_for text exact "Balance" 10 || { log "balance screen did not open: run flow_add_expense first, the balance opens only with transactions"; return 1; }
-  has desc exact "Back" && has text exact "Current balance" && has text exact "Planned payments" && has text exact "Balance after planned payments" || { log "balance rows or back button missing"; return 1; }
+  wait_for text exact "Net worth" 10 || { log "net worth screen did not open: run flow_add_expense first, it opens only with transactions"; return 1; }
+  has desc exact "Back" && has text exact "Current net worth" && has text exact "1Y" && has text exact "Past year" || { log "hero, range buttons or back button missing"; return 1; }
   shot balance-1
-  local before after
-  before=$(period_label_anywhere) || { log "period label not found"; return 1; }
-  tap_node desc exact "Next" || return 1
+  tap_node text exact "1M" || return 1
+  wait_for text exact "Past month" 5 || { log "1M did not switch the range"; return 1; }
+  local chart cx cy x1 x2
+  chart=$(find_node desc sub "Past month:") || { log "chart content description missing"; return 1; }
+  read -r cx cy x1 _ x2 _ <<<"$chart"
+  adb shell input motionevent DOWN $((x1 + (x2 - x1) / 4)) "$cy" </dev/null
   sleep 1
-  dump || return 1
-  after=$(period_label_anywhere) || { log "period label missing after Next"; return 1; }
-  [ "$after" != "$before" ] || { log "Next did not change the period ('$before')"; return 1; }
-  shot balance-2-next
-  tap_node desc exact "Previous" || return 1
-  sleep 1
-  dump || return 1
-  after=$(period_label_anywhere) || { log "period label missing after Previous"; return 1; }
-  [ "$after" = "$before" ] || { log "Previous gave '$after', expected '$before'"; return 1; }
+  adb shell input motionevent MOVE "$cx" "$cy" </dev/null
+  sleep 0.5
+  dump || { adb shell input motionevent UP "$cx" "$cy" </dev/null; return 1; }
+  local scrubbed=0
+  has text exact "Current net worth" || scrubbed=1
+  shot balance-2-scrub
+  adb shell input motionevent UP "$cx" "$cy" </dev/null
+  [ "$scrubbed" = 1 ] || { log "long-press drag on the chart did not scrub"; return 1; }
+  wait_for text exact "Current net worth" 5 || { log "hero did not return after the scrub"; return 1; }
+  tap_node text exact "All" || return 1
+  wait_for text exact "All time" 5 || { log "All did not switch the range"; return 1; }
+  scroll_to text exact "Monthly change" || return 1
+  shot balance-3-months
   back
-  wait_for desc exact "More" || { log "back from Balance should return to Home"; return 1; }
+  wait_for desc exact "More" || { log "back from Net worth should return to Home"; return 1; }
   crashed && return 1
   return 0
 }

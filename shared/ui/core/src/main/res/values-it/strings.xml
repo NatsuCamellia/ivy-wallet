@@ -8,8 +8,6 @@
     <string name="app_locked">APP BLOCCATA</string>
     <string name="authenticate_text">Autenticati per entrare nell\'app</string>
     <string name="unlock">Sblocca</string>
-    <string name="current_balance">SALDO ATTUALE</string>
-    <string name="balance_after_payments">SALDO DOPO I PAGAMENTI PIANIFICATI</string>
     <string name="connect">Connetti</string>
     <string name="sync_transactions">Sincronizza transazioni</string>
     <string name="syncing_transactions">Sincronizzazione transazioni…</string>

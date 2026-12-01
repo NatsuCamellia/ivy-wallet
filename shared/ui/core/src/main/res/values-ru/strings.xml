@@ -8,8 +8,6 @@
     <string name="app_locked">Приложение заблокировано</string>
     <string name="authenticate_text">Авторизуйтесь, чтобы зайти в приложение</string>
     <string name="unlock">Разблокировать</string>
-    <string name="current_balance">ТЕКУЩИЙ БАЛАНС</string>
-    <string name="balance_after_payments">БАЛАНС ПОСЛЕ ЗАПЛАНИРОВАННЫХ ПЛАТЕЖЕЙ</string>
     <string name="connect">Подключить</string>
     <string name="sync_transactions">Синхронизировать транзации</string>
     <string name="syncing_transactions">Синхронизация транзакций…</string>

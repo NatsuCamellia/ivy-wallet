@@ -8,8 +8,6 @@
     <string name="app_locked">التطبيق مغلق</string>
     <string name="authenticate_text">الغِ القفل لدخول التطبيق</string>
     <string name="unlock">إلغاء القفل</string>
-    <string name="current_balance">الرصيد الحالي</string>
-    <string name="balance_after_payments">الرصيد بعد الدفعات المحددة</string>
     <string name="connect">اتصل</string>
     <string name="sync_transactions">مزامنة المعاملات</string>
     <string name="syncing_transactions">يتم مزامنة المعاملات…</string>

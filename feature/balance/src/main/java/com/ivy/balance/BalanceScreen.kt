@@ -24,6 +24,7 @@ import androidx.compose.material.icons.automirrored.filled.TrendingDown
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -33,7 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -139,12 +140,15 @@ private fun Content(
     modifier: Modifier = Modifier,
 ) {
     var scrubIndex by remember(state.points) { mutableStateOf<Int?>(null) }
-    val formats = rememberDateFormats()
+    // Keyed on the configuration so a locale change rebuilds the formatters.
+    val configuration = LocalConfiguration.current
+    val formats = remember(configuration) { DateFormats(Locale.getDefault()) }
 
     LazyColumn(modifier = modifier.fillMaxSize()) {
         item(key = "chart") {
             ChartSection(
                 state = state,
+                formats = formats,
                 scrubIndex = scrubIndex,
                 onScrub = { scrubIndex = it },
                 onEvent = onEvent,
@@ -167,12 +171,12 @@ private fun Content(
 @Composable
 private fun ChartSection(
     state: BalanceState.Content,
+    formats: DateFormats,
     scrubIndex: Int?,
     onScrub: (Int?) -> Unit,
     onEvent: (BalanceEvent) -> Unit,
 ) {
     val values = remember(state.points) { state.points.map { it.value }.toImmutableList() }
-    val formats = rememberDateFormats()
     val first = state.points.first()
     val last = state.points.last()
     val active = state.points[scrubIndex ?: state.points.lastIndex]
@@ -282,7 +286,7 @@ private fun ChangeChip(
     modifier: Modifier = Modifier,
 ) {
     val up = change >= 0
-    val (container, content) = changeColors(up)
+    val (container, content) = MaterialTheme.colorScheme.changeColors(up)
     Row(
         modifier = modifier
             .clip(CircleShape)
@@ -312,11 +316,8 @@ private fun percentSuffix(change: Double, base: Double): String = if (base != 0.
     ""
 }
 
-@Composable
-@ReadOnlyComposable
-private fun changeColors(up: Boolean): Pair<Color, Color> = with(MaterialTheme.colorScheme) {
+private fun ColorScheme.changeColors(up: Boolean): Pair<Color, Color> =
     if (up) primaryContainer to onPrimaryContainer else errorContainer to onErrorContainer
-}
 
 @Composable
 private fun AxisLabels(labels: ImmutableList<String>, modifier: Modifier = Modifier) {
@@ -403,7 +404,7 @@ private fun MonthRow(
     shape: Shape,
     modifier: Modifier = Modifier,
 ) {
-    val (container, content) = changeColors(month.change >= 0)
+    val (container, content) = MaterialTheme.colorScheme.changeColors(month.change >= 0)
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -461,6 +462,7 @@ private fun NetWorthRange.pastLabel(): Int = when (this) {
     NetWorthRange.All -> R.string.net_worth_all_time
 }
 
+@Immutable
 private class DateFormats(locale: Locale) {
     private fun pattern(skeleton: String, locale: Locale): DateTimeFormatter =
         DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
@@ -469,13 +471,6 @@ private class DateFormats(locale: Locale) {
     val month: DateTimeFormatter = pattern("yMMM", locale)
     val full: DateTimeFormatter = pattern("yMMMd", locale)
     val monthYear: DateTimeFormatter = pattern("yMMMM", locale)
-}
-
-@Composable
-private fun rememberDateFormats(): DateFormats {
-    // Keyed on the configuration so a locale change rebuilds the formatters.
-    val configuration = LocalConfiguration.current
-    return remember(configuration) { DateFormats(Locale.getDefault()) }
 }
 
 @Suppress("MagicNumber")

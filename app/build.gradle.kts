@@ -82,6 +82,8 @@ android {
             isDefault = false
 
             signingConfig = signingConfigs.getByName("debug")
+
+            applicationIdSuffix = ".debug"
         }
     }
 

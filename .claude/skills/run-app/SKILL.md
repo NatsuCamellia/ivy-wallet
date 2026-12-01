@@ -52,6 +52,8 @@ Kill the emulator yourself afterwards with `adb emu kill`.
 
 ## Check a demo build before installing it
 
+The demo build is R8-minified and installs over the debug build (same `.debug` app id).
+
 ```sh
 ./gradlew --max-workers=2 :app:assembleDemo
 scripts/check-hilt-keys.sh      # every @HiltViewModel must have its generated Hilt classes

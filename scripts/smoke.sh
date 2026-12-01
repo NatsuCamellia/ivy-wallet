@@ -9,8 +9,8 @@
 # Boots the `m3` AVD headless if no device is attached, installs the debug build, drives the app with
 # `adb shell input` + `uiautomator dump` (nodes found by text or content-desc), fails on FATAL EXCEPTION.
 # Env: OUT (output dir, default build/smoke), SKIP_INSTALL=1 (skip :app:installDebug), KEEP_EMULATOR=1 (never
-# kill the emulator), AVD (default m3), PKG (default net.natsucamellia.ivywallet.debug; the demo build is
-# installed by hand, then use SKIP_INSTALL=1), FLOWS (space separated flow names, same as `flows`),
+# kill the emulator), AVD (default m3), PKG (default net.natsucamellia.ivywallet.debug, which the demo build
+# shares: install it by hand, then use SKIP_INSTALL=1), FLOWS (space separated flow names, same as `flows`),
 # GRADLE_WORKERS (Gradle --max-workers of the build, default 2).
 # To add a flow: write `flow_xxx()` (return non-zero on failure) and add it to ALL_FLOWS at the bottom.
 # To add a screen: add a case to `open_screen` and to ALL_SCREENS.

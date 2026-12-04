@@ -24,8 +24,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
@@ -120,12 +123,14 @@ fun <T : Reorderable> ReorderModal(
                 }
             ) {
                 val dragColor = MaterialTheme.colorScheme.surfaceContainerHighest
+                val haptics = LocalHapticFeedback.current
                 AndroidView(
                     modifier = Modifier.fillMaxWidth(),
                     factory = {
                         RecyclerView(it).apply {
                             val itemTouchHelper = itemTouchHelper<T>(
-                                dragColor = dragColor
+                                dragColor = dragColor,
+                                haptics = haptics,
                             )
                             adapter = Adapter<T>(
                                 itemTouchHelper = itemTouchHelper,
@@ -244,6 +249,7 @@ private class Adapter<T : Reorderable>(
 @Suppress("UNCHECKED_CAST")
 private fun <T : Reorderable> itemTouchHelper(
     dragColor: Color,
+    haptics: HapticFeedback,
 ): ItemTouchHelper {
     // 1. Note that I am specifying all 4 directions.
     //    Specifying START and END also allows
@@ -270,6 +276,7 @@ private fun <T : Reorderable> itemTouchHelper(
             finalTo = to
 
             adapter.moveItem(from, to)
+            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
 
             return true
         }
@@ -292,6 +299,7 @@ private fun <T : Reorderable> itemTouchHelper(
             super.onSelectedChanged(viewHolder, actionState)
 
             if (actionState == ACTION_STATE_DRAG) {
+                haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
                 viewHolder?.itemView?.setBackgroundColor(dragColor.toArgb())
             }
         }
@@ -301,6 +309,7 @@ private fun <T : Reorderable> itemTouchHelper(
             viewHolder: RecyclerView.ViewHolder
         ) {
             super.clearView(recyclerView, viewHolder)
+            haptics.performHapticFeedback(HapticFeedbackType.GestureEnd)
             viewHolder.itemView.background = null
             val adapter = recyclerView.adapter<T>()
             if (movedItem != null && finalTo != null) {

@@ -22,6 +22,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
@@ -228,6 +230,7 @@ private fun AccountSettings(
     onAmountClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val haptics = LocalHapticFeedback.current
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
@@ -245,7 +248,10 @@ private fun AccountSettings(
 
         SegmentedListItem(
             checked = includeInBalance,
-            onCheckedChange = onIncludeInBalanceChange,
+            onCheckedChange = {
+                haptics.performHapticFeedback(if (it) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
+                onIncludeInBalanceChange(it)
+            },
             shapes = ListItemDefaults.segmentedShapes(index = 1, count = 3),
             trailingContent = { Switch(checked = includeInBalance, onCheckedChange = null) },
         ) {

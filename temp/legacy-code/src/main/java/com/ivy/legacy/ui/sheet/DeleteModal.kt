@@ -18,6 +18,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -40,11 +42,15 @@ fun DeleteModal(
     onDelete: () -> Unit,
 ) {
     if (visible) {
+        val haptics = LocalHapticFeedback.current
         AlertDialog(
             onDismissRequest = dismiss,
             confirmButton = {
                 TextButton(
-                    onClick = onDelete,
+                    onClick = {
+                        haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                        onDelete()
+                    },
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                 ) {
                     Text(buttonText)
@@ -105,12 +111,16 @@ fun DeleteConfirmationModal(
     if (visible) {
         var deletionTextFieldValue by remember { mutableStateOf(TextFieldValue("")) }
         val keyboard = LocalSoftwareKeyboardController.current
+        val haptics = LocalHapticFeedback.current
 
         AlertDialog(
             onDismissRequest = dismiss,
             confirmButton = {
                 TextButton(
-                    onClick = onDelete,
+                    onClick = {
+                        haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                        onDelete()
+                    },
                     enabled = enableDeletionButton,
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                 ) {

@@ -18,6 +18,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -120,9 +122,16 @@ private fun FeatureRow(
     onToggleClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val haptics = LocalHapticFeedback.current
+    val toggle = {
+        haptics.performHapticFeedback(
+            if (feature.enabled) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn
+        )
+        onToggleClick()
+    }
     Card(
         modifier = modifier.fillMaxSize(),
-        onClick = onToggleClick,
+        onClick = toggle,
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -141,7 +150,7 @@ private fun FeatureRow(
                     )
                 }
             }
-            Switch(checked = feature.enabled, onCheckedChange = { onToggleClick() })
+            Switch(checked = feature.enabled, onCheckedChange = { toggle() })
         }
     }
 }

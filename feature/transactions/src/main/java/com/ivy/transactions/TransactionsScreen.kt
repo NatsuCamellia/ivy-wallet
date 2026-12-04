@@ -11,7 +11,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -77,6 +76,7 @@ import com.ivy.ui.color.Green
 import com.ivy.ui.color.Purple
 import com.ivy.ui.component.BackButton
 import com.ivy.ui.component.HiddenBalance
+import com.ivy.ui.component.TopBarActionButton
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.ui.time.LocalTimeConverter
 import com.ivy.ui.time.LocalTimeFormatter
@@ -542,10 +542,10 @@ private fun TransactionsTopBar(
         },
         actions = {
             if (showActions) {
-                IconButton(onClick = onEdit) {
+                TopBarActionButton(onClick = onEdit) {
                     Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit))
                 }
-                IconButton(onClick = onDelete) {
+                TopBarActionButton(onClick = onDelete) {
                     Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.delete))
                 }
             }

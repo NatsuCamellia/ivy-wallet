@@ -47,6 +47,8 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -187,6 +189,7 @@ private fun MainShell(
 ) {
     var expanded by rememberSaveable(tab) { mutableStateOf(initiallyExpanded && tab == MainTab.HOME) }
     val tabStateHolder = rememberSaveableStateHolder()
+    val haptics = LocalHapticFeedback.current
 
     BackHandler(enabled = expanded) {
         expanded = false
@@ -260,7 +263,10 @@ private fun MainShell(
                                 interactionSource = null,
                                 indication = null,
                                 onClickLabel = stringResource(R.string.close)
-                            ) { expanded = false }
+                            ) {
+                                haptics.performHapticFeedback(HapticFeedbackType.ToggleOff)
+                                expanded = false
+                            }
                             .testTag("fab_menu_scrim")
                     )
                 }
@@ -272,7 +278,12 @@ private fun MainShell(
                         ToggleFloatingActionButton(
                             modifier = Modifier.testTag("fab_add"),
                             checked = expanded,
-                            onCheckedChange = { expanded = it }
+                            onCheckedChange = {
+                                haptics.performHapticFeedback(
+                                    if (it) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff
+                                )
+                                expanded = it
+                            }
                         ) {
                             val icon by remember {
                                 derivedStateOf {
@@ -295,6 +306,7 @@ private fun MainShell(
                 ) {
                     FloatingActionButtonMenuItem(
                         onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
                             expanded = false
                             onAddTransfer()
                         },
@@ -303,6 +315,7 @@ private fun MainShell(
                     )
                     FloatingActionButtonMenuItem(
                         onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
                             expanded = false
                             onAddExpense()
                         },
@@ -311,6 +324,7 @@ private fun MainShell(
                     )
                     FloatingActionButtonMenuItem(
                         onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
                             expanded = false
                             onAddIncome()
                         },
@@ -319,6 +333,7 @@ private fun MainShell(
                     )
                     FloatingActionButtonMenuItem(
                         onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
                             expanded = false
                             onAddPlannedPayment()
                         },

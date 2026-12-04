@@ -6,6 +6,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.ivy.legacy.ui.WalletPreview
@@ -27,7 +29,13 @@ fun OnboardingToolbar(
         navigationIcon = { BackButton(onClick = onBack) },
         actions = {
             if (hasSkip) {
-                TextButton(onClick = onSkip) {
+                val haptics = LocalHapticFeedback.current
+                TextButton(
+                    onClick = {
+                        haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                        onSkip()
+                    }
+                ) {
                     Text(stringResource(R.string.skip))
                 }
             }

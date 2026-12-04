@@ -8,7 +8,6 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +32,7 @@ import com.ivy.ui.R
 import com.ivy.ui.component.BalanceBanner
 import com.ivy.ui.component.BalanceBannerColumn
 import com.ivy.ui.component.HiddenBalance
+import com.ivy.ui.component.TopBarActionButton
 import com.ivy.ui.time.LocalTimeConverter
 import com.ivy.ui.time.LocalTimeFormatter
 import com.ivy.ui.time.LocalTimeProvider
@@ -69,10 +69,10 @@ internal fun HomeTopBar(
         },
         modifier = modifier,
         actions = {
-            IconButton(onClick = onSearch, modifier = Modifier.testTag("home_search_button")) {
+            TopBarActionButton(onClick = onSearch, modifier = Modifier.testTag("home_search_button")) {
                 Icon(Icons.Default.Search, contentDescription = stringResource(R.string.search_transactions_action))
             }
-            IconButton(
+            TopBarActionButton(
                 onClick = onOpenMoreMenu,
                 modifier = Modifier.testTag("home_more_menu_button"),
             ) {

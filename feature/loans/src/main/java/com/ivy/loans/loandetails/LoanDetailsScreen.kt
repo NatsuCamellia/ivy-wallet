@@ -23,7 +23,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
@@ -83,6 +82,7 @@ import com.ivy.ui.R
 import com.ivy.ui.color.Blue
 import com.ivy.ui.color.Green
 import com.ivy.ui.component.BackButton
+import com.ivy.ui.component.TopBarActionButton
 import com.ivy.ui.time.LocalTimeFormatter
 import com.ivy.ui.time.TimeFormatter
 import com.ivy.ui.withFabClearance
@@ -299,10 +299,10 @@ private fun LoanTopBar(
         },
         actions = {
             if (loan != null) {
-                IconButton(onClick = onEdit) {
+                TopBarActionButton(onClick = onEdit) {
                     Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit))
                 }
-                IconButton(onClick = onDelete) {
+                TopBarActionButton(onClick = onDelete) {
                     Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.delete))
                 }
             }

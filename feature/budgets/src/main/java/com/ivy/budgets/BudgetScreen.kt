@@ -17,7 +17,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -50,6 +49,7 @@ import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
 import com.ivy.ui.R
 import com.ivy.ui.component.BackButton
+import com.ivy.ui.component.TopBarActionButton
 import com.ivy.ui.time.LocalTimeFormatter
 import com.ivy.ui.withFabClearance
 import kotlinx.collections.immutable.ImmutableList
@@ -84,7 +84,7 @@ private fun UI(
                 title = { Text(stringResource(R.string.budgets)) },
                 navigationIcon = { BackButton(onClick = { nav.back() }) },
                 actions = {
-                    IconButton(
+                    TopBarActionButton(
                         onClick = { onEvent(BudgetScreenEvent.OnReorderModalVisible(true)) },
                         modifier = Modifier.testTag("reorder_button")
                     ) {

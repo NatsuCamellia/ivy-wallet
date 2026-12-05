@@ -18,6 +18,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -44,6 +46,7 @@ fun PeriodSelector(
         timeFormatter = LocalTimeFormatter.current,
     )
 
+    val haptics = LocalHapticFeedback.current
     ButtonGroup(
         overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
         modifier = modifier
@@ -54,7 +57,12 @@ fun PeriodSelector(
         if (period.month != null) {
             customItem(
                 buttonGroupContent = {
-                    FilledTonalIconButton(onClick = onPreviousMonth) {
+                    FilledTonalIconButton(
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                            onPreviousMonth()
+                        }
+                    ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                             contentDescription = stringResource(R.string.previous),
@@ -83,7 +91,12 @@ fun PeriodSelector(
         if (period.month != null) {
             customItem(
                 buttonGroupContent = {
-                    FilledTonalIconButton(onClick = onNextMonth) {
+                    FilledTonalIconButton(
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                            onNextMonth()
+                        }
+                    ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                             contentDescription = stringResource(R.string.next),

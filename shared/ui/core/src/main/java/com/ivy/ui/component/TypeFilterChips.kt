@@ -14,6 +14,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
 
@@ -36,6 +38,7 @@ fun <T> TypeFilterChips(
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val haptics = LocalHapticFeedback.current
     LazyRow(
         modifier = modifier,
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
@@ -45,7 +48,10 @@ fun <T> TypeFilterChips(
             val isSelected = option.value == selected
             FilterChip(
                 selected = isSelected,
-                onClick = { onSelect(option.value) },
+                onClick = {
+                    if (!isSelected) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                    onSelect(option.value)
+                },
                 label = {
                     Text(text = option.number?.let { "${option.label} $it" } ?: option.label)
                 },

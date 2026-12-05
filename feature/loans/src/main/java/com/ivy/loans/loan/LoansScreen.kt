@@ -34,6 +34,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -229,12 +231,16 @@ private fun TabRow(
     onTabChange: (LoanTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val haptics = LocalHapticFeedback.current
     SingleChoiceSegmentedButtonRow(modifier = modifier.fillMaxWidth()) {
         LoanTab.entries.forEachIndexed { index, entry ->
             val pending = entry == LoanTab.PENDING
             SegmentedButton(
                 selected = tab == entry,
-                onClick = { onTabChange(entry) },
+                onClick = {
+                    if (tab != entry) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                    onTabChange(entry)
+                },
                 shape = SegmentedButtonDefaults.itemShape(index = index, count = LoanTab.entries.size),
                 modifier = Modifier.testTag(if (pending) "pending" else "completed"),
             ) {

@@ -17,6 +17,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -47,6 +49,7 @@ fun ChangeTransactionTypeModal(
                 TransactionType.entries - TransactionType.TRANSFER
             }
 
+            val haptics = LocalHapticFeedback.current
             ActionSheet(
                 onDismiss = dismiss,
                 title = title,
@@ -60,6 +63,7 @@ fun ChangeTransactionTypeModal(
                         SegmentedListItem(
                             selected = selected,
                             onClick = {
+                                if (!selected) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                                 dismissSheet()
                                 onTransactionTypeChanged(type)
                             },

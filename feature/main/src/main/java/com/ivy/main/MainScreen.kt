@@ -190,6 +190,15 @@ private fun MainShell(
     var expanded by rememberSaveable(tab) { mutableStateOf(initiallyExpanded && tab == MainTab.HOME) }
     val tabStateHolder = rememberSaveableStateHolder()
     val haptics = LocalHapticFeedback.current
+    val setExpanded = { value: Boolean ->
+        haptics.performHapticFeedback(if (value) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
+        expanded = value
+    }
+    val pickMenuItem = { action: () -> Unit ->
+        haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+        expanded = false
+        action()
+    }
 
     BackHandler(enabled = expanded) {
         expanded = false
@@ -263,10 +272,7 @@ private fun MainShell(
                                 interactionSource = null,
                                 indication = null,
                                 onClickLabel = stringResource(R.string.close)
-                            ) {
-                                haptics.performHapticFeedback(HapticFeedbackType.ToggleOff)
-                                expanded = false
-                            }
+                            ) { setExpanded(false) }
                             .testTag("fab_menu_scrim")
                     )
                 }
@@ -278,12 +284,7 @@ private fun MainShell(
                         ToggleFloatingActionButton(
                             modifier = Modifier.testTag("fab_add"),
                             checked = expanded,
-                            onCheckedChange = {
-                                haptics.performHapticFeedback(
-                                    if (it) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff
-                                )
-                                expanded = it
-                            }
+                            onCheckedChange = setExpanded
                         ) {
                             val icon by remember {
                                 derivedStateOf {
@@ -305,38 +306,22 @@ private fun MainShell(
                     }
                 ) {
                     FloatingActionButtonMenuItem(
-                        onClick = {
-                            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
-                            expanded = false
-                            onAddTransfer()
-                        },
+                        onClick = { pickMenuItem(onAddTransfer) },
                         text = { Text(stringResource(R.string.transfer)) },
                         icon = { Icon(Icons.Default.SwapHoriz, contentDescription = null) }
                     )
                     FloatingActionButtonMenuItem(
-                        onClick = {
-                            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
-                            expanded = false
-                            onAddExpense()
-                        },
+                        onClick = { pickMenuItem(onAddExpense) },
                         text = { Text(stringResource(R.string.add_expense)) },
                         icon = { Icon(Icons.Default.ArrowUpward, contentDescription = null) }
                     )
                     FloatingActionButtonMenuItem(
-                        onClick = {
-                            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
-                            expanded = false
-                            onAddIncome()
-                        },
+                        onClick = { pickMenuItem(onAddIncome) },
                         text = { Text(stringResource(R.string.add_income)) },
                         icon = { Icon(Icons.Default.ArrowDownward, contentDescription = null) }
                     )
                     FloatingActionButtonMenuItem(
-                        onClick = {
-                            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
-                            expanded = false
-                            onAddPlannedPayment()
-                        },
+                        onClick = { pickMenuItem(onAddPlannedPayment) },
                         text = { Text(stringResource(R.string.add_planned_payment)) },
                         icon = { Icon(Icons.Default.EventRepeat, contentDescription = null) }
                     )

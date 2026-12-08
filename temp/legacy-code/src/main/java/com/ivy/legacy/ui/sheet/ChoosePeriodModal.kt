@@ -196,7 +196,9 @@ private fun ChooseMonth(
                 FilterChip(
                     selected = monthYear == selectedMonthYear,
                     onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                        if (monthYear != selectedMonthYear) {
+                            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                        }
                         onSelect(monthYear)
                     },
                     label = { Text(monthYear.forDisplay(currentYear = currentYear)) },

@@ -406,12 +406,8 @@ private fun PeriodFilter(
         title = stringResource(R.string.time_period),
         error = stringResource(R.string.filter_error_period).takeIf { filter?.period == null },
     ) {
-        val haptics = LocalHapticFeedback.current
         AssistChip(
-            onClick = {
-                haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
-                onShowPeriodChooserModal()
-            },
+            onClick = onShowPeriodChooserModal,
             label = {
                 Text(
                     filter?.period?.toDisplayLong(
@@ -569,12 +565,8 @@ private fun AmountFilter(
         error = stringResource(R.string.filter_error_amount_range).takeIf { min != null && max != null && min > max },
     ) {
         ChipRow {
-            val haptics = LocalHapticFeedback.current
             AssistChip(
-                onClick = {
-                    haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
-                    onShowMinAmountModal()
-                },
+                onClick = onShowMinAmountModal,
                 label = {
                     Text(
                         stringResource(
@@ -586,10 +578,7 @@ private fun AmountFilter(
                 modifier = Modifier.testTag("filter_min_amount"),
             )
             AssistChip(
-                onClick = {
-                    haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
-                    onShowMaxAmountModal()
-                },
+                onClick = onShowMaxAmountModal,
                 label = {
                     Text(
                         stringResource(
@@ -701,13 +690,9 @@ private fun RemovableChip(
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val haptics = LocalHapticFeedback.current
     InputChip(
         selected = false,
-        onClick = {
-            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
-            onRemove()
-        },
+        onClick = onRemove,
         label = { Text(text) },
         modifier = modifier,
         trailingIcon = {
@@ -726,12 +711,8 @@ private fun AddChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val haptics = LocalHapticFeedback.current
     AssistChip(
-        onClick = {
-            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
-            onClick()
-        },
+        onClick = onClick,
         label = { Text(text) },
         modifier = modifier,
         leadingIcon = {

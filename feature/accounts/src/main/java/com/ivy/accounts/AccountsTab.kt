@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -55,7 +56,6 @@ import com.ivy.ui.component.BalanceBanner
 import com.ivy.ui.component.BalanceBannerColumn
 import com.ivy.ui.component.FlatListItem
 import com.ivy.ui.component.StickyListHeader
-import com.ivy.ui.component.TopBarActionButton
 import com.ivy.ui.component.screenMargin
 import com.ivy.ui.component.transaction.TransactionAmountKind
 import com.ivy.ui.component.transaction.amountColor
@@ -101,7 +101,7 @@ private fun AccountsUi(
             LargeFlexibleTopAppBar(
                 title = { Text(stringResource(R.string.accounts)) },
                 actions = {
-                    TopBarActionButton(
+                    IconButton(
                         onClick = { onEvent(AccountsEvent.OnReorderModalVisible(reorderVisible = true)) },
                         modifier = Modifier.testTag("reorder_button")
                     ) {

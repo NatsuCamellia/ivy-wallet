@@ -21,6 +21,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -70,7 +71,6 @@ import com.ivy.ui.color.IvyDark
 import com.ivy.ui.color.Purple1Dark
 import com.ivy.ui.color.Red3Light
 import com.ivy.ui.component.BackButton
-import com.ivy.ui.component.TopBarActionButton
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.wallet.domain.data.TransactionHistoryDateDivider
 import com.ivy.wallet.domain.pure.data.IncomeExpensePair
@@ -127,14 +127,14 @@ private fun UI(
                 title = { Text(stringResource(R.string.reports)) },
                 navigationIcon = { BackButton(onClick = { nav.back() }) },
                 actions = {
-                    TopBarActionButton(
+                    IconButton(
                         onClick = { onEventHandler(ReportScreenEvent.OnExport(context = context)) },
                         modifier = Modifier.testTag("report_export"),
                         enabled = !state.loading,
                     ) {
                         Icon(Icons.Default.FileDownload, contentDescription = stringResource(R.string.export))
                     }
-                    TopBarActionButton(
+                    IconButton(
                         onClick = showFilter,
                         modifier = Modifier.testTag("report_filter"),
                         enabled = !state.loading,

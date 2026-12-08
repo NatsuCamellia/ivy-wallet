@@ -47,7 +47,7 @@ internal fun AccountsRow(
             FilterChip(
                 selected = account == selectedAccount,
                 onClick = {
-                    haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                    if (account != selectedAccount) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                     onSelectedAccountChange(account)
                 },
                 label = { Text(account.name) },
@@ -64,12 +64,8 @@ internal fun AccountsRow(
         }
 
         item(key = "add_account") {
-            val haptics = LocalHapticFeedback.current
             AssistChip(
-                onClick = {
-                    haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
-                    onAddNewAccount()
-                },
+                onClick = onAddNewAccount,
                 label = { Text(stringResource(R.string.add_account)) },
                 leadingIcon = {
                     Icon(

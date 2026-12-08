@@ -197,7 +197,6 @@ private fun MainShell(
         expanded = value
     }
     val pickMenuItem = { action: () -> Unit ->
-        haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
         expanded = false
         action()
     }

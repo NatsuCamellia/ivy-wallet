@@ -23,6 +23,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
@@ -37,9 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -84,7 +83,6 @@ import com.ivy.ui.R
 import com.ivy.ui.color.Blue
 import com.ivy.ui.color.Green
 import com.ivy.ui.component.BackButton
-import com.ivy.ui.component.TopBarActionButton
 import com.ivy.ui.time.LocalTimeFormatter
 import com.ivy.ui.time.TimeFormatter
 import com.ivy.ui.withFabClearance
@@ -301,10 +299,10 @@ private fun LoanTopBar(
         },
         actions = {
             if (loan != null) {
-                TopBarActionButton(onClick = onEdit) {
+                IconButton(onClick = onEdit) {
                     Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit))
                 }
-                TopBarActionButton(onClick = onDelete) {
+                IconButton(onClick = onDelete) {
                     Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.delete))
                 }
             }
@@ -427,12 +425,8 @@ private fun LoanSummary(
 
 @Composable
 private fun AccountChip(account: Account, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val haptics = LocalHapticFeedback.current
     AssistChip(
-        onClick = {
-            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
-            onClick()
-        },
+        onClick = onClick,
         label = { Text(account.name) },
         modifier = modifier,
         leadingIcon = {
@@ -523,14 +517,7 @@ private fun LoanRecordRow(
                     )
                 }
                 if (record.interest) {
-                    val haptics = LocalHapticFeedback.current
-                    AssistChip(
-                        onClick = {
-                            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
-                            onClick()
-                        },
-                        label = { Text(stringResource(R.string.interest)) },
-                    )
+                    AssistChip(onClick = onClick, label = { Text(stringResource(R.string.interest)) })
                 }
             }
         } else {

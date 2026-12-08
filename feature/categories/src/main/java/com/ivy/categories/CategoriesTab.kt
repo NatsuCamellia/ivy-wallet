@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItemDefaults
@@ -72,7 +73,6 @@ import com.ivy.ui.color.IvyDark
 import com.ivy.ui.color.Orange
 import com.ivy.ui.component.FlatListItem
 import com.ivy.ui.component.StickyListHeader
-import com.ivy.ui.component.TopBarActionButton
 import com.ivy.ui.component.TypeFilterChips
 import com.ivy.ui.component.TypeFilterOption
 import com.ivy.ui.component.screenMargin
@@ -214,10 +214,10 @@ private fun CategoriesTopBar(
         },
         modifier = modifier,
         actions = {
-            TopBarActionButton(onClick = onSort) {
+            IconButton(onClick = onSort) {
                 Icon(Icons.Default.SortByAlpha, contentDescription = stringResource(R.string.sort_by))
             }
-            TopBarActionButton(onClick = onReorder, modifier = Modifier.testTag("reorder_button")) {
+            IconButton(onClick = onReorder, modifier = Modifier.testTag("reorder_button")) {
                 Icon(Icons.Default.SwapVert, contentDescription = stringResource(R.string.reorder))
             }
         },

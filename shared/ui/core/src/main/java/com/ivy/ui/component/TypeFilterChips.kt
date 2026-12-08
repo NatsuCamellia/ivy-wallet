@@ -49,7 +49,7 @@ fun <T> TypeFilterChips(
             FilterChip(
                 selected = isSelected,
                 onClick = {
-                    haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                    if (!isSelected) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                     onSelect(option.value)
                 },
                 label = {

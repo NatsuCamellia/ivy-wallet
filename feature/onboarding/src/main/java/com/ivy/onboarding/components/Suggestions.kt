@@ -14,8 +14,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -61,12 +59,8 @@ private fun NameChip(
     onClick: () -> Unit,
     containerColor: Color = Color.Unspecified,
 ) {
-    val haptics = LocalHapticFeedback.current
     AssistChip(
-        onClick = {
-            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
-            onClick()
-        },
+        onClick = onClick,
         label = { Text(name) },
         leadingIcon = { Icon(Icons.Default.Add, contentDescription = null) },
         colors = AssistChipDefaults.assistChipColors(containerColor = containerColor),

@@ -20,6 +20,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -68,7 +69,6 @@ import com.ivy.ui.color.Blue
 import com.ivy.ui.color.Green
 import com.ivy.ui.color.Orange
 import com.ivy.ui.component.BackButton
-import com.ivy.ui.component.TopBarActionButton
 import com.ivy.ui.fabClearance
 import com.ivy.ui.rememberScrollPositionListState
 import kotlinx.collections.immutable.ImmutableList
@@ -102,7 +102,7 @@ private fun UI(
                 title = { Text(stringResource(R.string.loans)) },
                 navigationIcon = { BackButton(onClick = { nav.back() }) },
                 actions = {
-                    TopBarActionButton(
+                    IconButton(
                         onClick = { onEventHandler(LoanScreenEvent.OnReOrderModalShow(show = true)) },
                         modifier = Modifier.testTag("reorder_button")
                     ) {

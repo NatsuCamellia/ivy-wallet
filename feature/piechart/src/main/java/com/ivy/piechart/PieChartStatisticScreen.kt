@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -60,7 +61,6 @@ import com.ivy.ui.color.Orange
 import com.ivy.ui.color.Red
 import com.ivy.ui.color.RedLight
 import com.ivy.ui.component.BackButton
-import com.ivy.ui.component.TopBarActionButton
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.ui.time.LocalTimeConverter
 import com.ivy.ui.time.LocalTimeFormatter
@@ -113,7 +113,7 @@ private fun UI(
                 navigationIcon = { BackButton(onClick = { nav.back() }, modifier = Modifier.testTag("toolbar_close")) },
                 actions = {
                     if (!state.showCloseButtonOnly) {
-                        TopBarActionButton(
+                        IconButton(
                             onClick = {
                                 nav.navigateTo(EditTransactionScreen(initialTransactionId = null, type = type))
                             },

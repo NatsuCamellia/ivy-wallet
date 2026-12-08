@@ -30,6 +30,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -190,9 +192,15 @@ private fun ChooseMonth(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             items(items = months) { monthYear ->
+                val haptics = LocalHapticFeedback.current
                 FilterChip(
                     selected = monthYear == selectedMonthYear,
-                    onClick = { onSelect(monthYear) },
+                    onClick = {
+                        if (monthYear != selectedMonthYear) {
+                            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                        }
+                        onSelect(monthYear)
+                    },
                     label = { Text(monthYear.forDisplay(currentYear = currentYear)) },
                 )
             }

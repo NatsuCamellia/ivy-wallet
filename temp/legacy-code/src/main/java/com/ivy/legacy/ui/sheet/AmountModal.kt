@@ -29,7 +29,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
@@ -323,6 +325,7 @@ fun AmountKeypad(
         )
     }
 
+    val haptics = LocalHapticFeedback.current
     val tagPrefix = if (forCalculator) "calc_key_" else "key_"
     val digit = { value: String ->
         KeypadKey(tag = tagPrefix + value, label = value, onClick = { onNumberPress(value) })
@@ -362,7 +365,10 @@ fun AmountKeypad(
             ) {
                 row.forEach { key ->
                     FilledTonalButton(
-                        onClick = key.onClick,
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
+                            key.onClick()
+                        },
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = ButtonDefaults.MediumContainerHeight)

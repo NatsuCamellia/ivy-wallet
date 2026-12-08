@@ -44,7 +44,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -364,6 +366,7 @@ private fun RangeButtons(
     modifier: Modifier = Modifier,
 ) {
     val ranges = NetWorthRange.entries
+    val haptics = LocalHapticFeedback.current
     Row(
         modifier = modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
@@ -371,7 +374,10 @@ private fun RangeButtons(
         ranges.forEachIndexed { index, range ->
             ToggleButton(
                 checked = range == selected,
-                onCheckedChange = { onSelect(range) },
+                onCheckedChange = {
+                    if (range != selected) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                    onSelect(range)
+                },
                 modifier = Modifier.weight(1f).semantics { role = Role.RadioButton },
                 shapes = when (index) {
                     0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()

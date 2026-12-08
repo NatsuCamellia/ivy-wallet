@@ -33,6 +33,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -349,9 +351,13 @@ private fun TypeFilter(
         ChipRow {
             TransactionType.entries.forEach { type ->
                 val selected = types.contains(type)
+                val haptics = LocalHapticFeedback.current
                 FilterChip(
                     selected = selected,
                     onClick = {
+                        haptics.performHapticFeedback(
+                            if (selected) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn
+                        )
                         onChange {
                             if (selected) {
                                 it.copy(trnTypes = it.trnTypes.filter { t -> t != type })
@@ -444,9 +450,17 @@ private fun AccountsFilter(
     ) {
         ChipRow {
             allAccounts.forEach { account ->
+                val haptics = LocalHapticFeedback.current
                 FilterChip(
                     selected = selected.contains(account),
                     onClick = {
+                        haptics.performHapticFeedback(
+                            if (selected.contains(account)) {
+                                HapticFeedbackType.ToggleOff
+                            } else {
+                                HapticFeedbackType.ToggleOn
+                            }
+                        )
                         onChange {
                             if (it.accounts.contains(account)) {
                                 it.copy(accounts = it.accounts.filter { a -> a != account })
@@ -491,9 +505,17 @@ private fun CategoriesFilter(
     ) {
         ChipRow {
             allCategories.forEach { category ->
+                val haptics = LocalHapticFeedback.current
                 FilterChip(
                     selected = selected.contains(category),
                     onClick = {
+                        haptics.performHapticFeedback(
+                            if (selected.contains(category)) {
+                                HapticFeedbackType.ToggleOff
+                            } else {
+                                HapticFeedbackType.ToggleOn
+                            }
+                        )
                         onChange {
                             if (it.categories.contains(category)) {
                                 it.copy(categories = it.categories.filter { c -> c != category })

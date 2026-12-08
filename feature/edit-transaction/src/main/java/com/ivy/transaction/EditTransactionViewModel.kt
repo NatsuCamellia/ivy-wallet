@@ -69,7 +69,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import java.time.Instant
@@ -145,6 +148,9 @@ class EditTransactionViewModel @Inject constructor(
     private lateinit var baseUserCurrency: String
     private var tagSearchJob: Job? = null
     private val tagSearchDebounceTimeInMills: Long = 500
+
+    private val effectChannel = Channel<EditTransactionEffect>(Channel.BUFFERED)
+    val effects: Flow<EditTransactionEffect> = effectChannel.receiveAsFlow()
 
     fun start(screen: EditTransactionScreen) {
         viewModelScope.launch {
@@ -333,7 +339,7 @@ class EditTransactionViewModel @Inject constructor(
 
             is EditTransactionViewEvent.OnTitleChanged -> onTitleChanged(event.newTitle)
             is EditTransactionViewEvent.OnToAccountChanged -> onToAccountChanged(event.newAccount)
-            is EditTransactionViewEvent.Save -> save(event.closeScreen)
+            is EditTransactionViewEvent.Save -> save(event.closeScreen, userInitiated = true)
             is EditTransactionViewEvent.SetHasChanges -> setHasChanges(event.hasChangesValue)
             is EditTransactionViewEvent.UpdateExchangeRate -> updateExchangeRate(event.exRate)
             is EditTransactionViewEvent.TagEvent -> handleTagEvent(event)
@@ -693,17 +699,19 @@ class EditTransactionViewModel @Inject constructor(
         }
     }
 
-    private fun save(closeScreen: Boolean = true) {
+    /** @param userInitiated false for auto-saves, which give no feedback. */
+    private fun save(closeScreen: Boolean, userInitiated: Boolean) {
         if (!validTransaction()) {
+            if (userInitiated) effectChannel.trySend(EditTransactionEffect.SaveRejected)
             return
         }
 
         viewModelScope.launch {
-            saveInternal(closeScreen = closeScreen)
+            saveInternal(closeScreen = closeScreen, userInitiated = userInitiated)
         }
     }
 
-    private suspend fun saveInternal(closeScreen: Boolean) {
+    private suspend fun saveInternal(closeScreen: Boolean, userInitiated: Boolean) {
         try {
             ioThread {
                 val amount = amount.toBigDecimal()
@@ -754,6 +762,7 @@ class EditTransactionViewModel @Inject constructor(
                 refreshWidget(WalletBalanceWidgetReceiver::class.java)
             }
 
+            if (userInitiated) effectChannel.trySend(EditTransactionEffect.SaveSucceeded)
             if (closeScreen) {
                 closeScreen()
             }
@@ -907,7 +916,7 @@ class EditTransactionViewModel @Inject constructor(
         if (editMode) {
             hasChanges = true
 
-            save(closeScreen)
+            save(closeScreen, userInitiated = false)
         }
     }
 

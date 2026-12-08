@@ -34,6 +34,8 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -255,9 +257,13 @@ private fun CategoriesRow(
         ) {
             items(items = categories, key = { it.id.value }) { category ->
                 val selected = budgetCategoryIds.contains(category.id.value)
+                val haptics = LocalHapticFeedback.current
                 FilterChip(
                     selected = selected,
                     onClick = {
+                        haptics.performHapticFeedback(
+                            if (selected) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn
+                        )
                         onSetBudgetCategoryIds(
                             if (selected) {
                                 budgetCategoryIds.filter { it != category.id.value }

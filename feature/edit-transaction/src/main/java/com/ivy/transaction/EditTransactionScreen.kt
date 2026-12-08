@@ -34,6 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -101,6 +103,18 @@ fun EditTransactionScreen(screen: EditTransactionScreen) {
 
     LaunchedEffect(Unit) {
         viewModel.start(screen)
+    }
+
+    val haptics = LocalHapticFeedback.current
+    LaunchedEffect(viewModel) {
+        viewModel.effects.collect { effect ->
+            haptics.performHapticFeedback(
+                when (effect) {
+                    EditTransactionEffect.SaveSucceeded -> HapticFeedbackType.Confirm
+                    EditTransactionEffect.SaveRejected -> HapticFeedbackType.Reject
+                }
+            )
+        }
     }
 
     val keyboardController = LocalSoftwareKeyboardController.current

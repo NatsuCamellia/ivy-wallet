@@ -28,6 +28,7 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonMenu
 import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
@@ -37,6 +38,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.ToggleFloatingActionButtonDefaults.animateIcon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
@@ -47,6 +49,8 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -187,6 +191,15 @@ private fun MainShell(
 ) {
     var expanded by rememberSaveable(tab) { mutableStateOf(initiallyExpanded && tab == MainTab.HOME) }
     val tabStateHolder = rememberSaveableStateHolder()
+    val haptics = LocalHapticFeedback.current
+    val setExpanded = { value: Boolean ->
+        haptics.performHapticFeedback(if (value) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
+        expanded = value
+    }
+    val pickMenuItem = { action: () -> Unit ->
+        expanded = false
+        action()
+    }
 
     BackHandler(enabled = expanded) {
         expanded = false
@@ -197,28 +210,31 @@ private fun MainShell(
         contentWindowInsets = ScaffoldDefaults.contentWindowInsets
             .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
         bottomBar = {
-            ShortNavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                ShortNavigationBarItem(
-                    selected = tab == MainTab.HOME,
-                    onClick = { selectTab(MainTab.HOME) },
-                    modifier = Modifier.testTag("home"),
-                    icon = { Icon(Icons.Default.Home, contentDescription = null) },
-                    label = { Text(stringResource(R.string.home)) }
-                )
-                ShortNavigationBarItem(
-                    selected = tab == MainTab.ACCOUNTS,
-                    onClick = { selectTab(MainTab.ACCOUNTS) },
-                    modifier = Modifier.testTag("accounts"),
-                    icon = { Icon(Icons.Default.AccountBalanceWallet, contentDescription = null) },
-                    label = { Text(stringResource(R.string.accounts)) }
-                )
-                ShortNavigationBarItem(
-                    selected = tab == MainTab.CATEGORIES,
-                    onClick = { selectTab(MainTab.CATEGORIES) },
-                    modifier = Modifier.testTag("categories"),
-                    icon = { Icon(Icons.Default.Category, contentDescription = null) },
-                    label = { Text(stringResource(R.string.categories)) }
-                )
+            // The Expressive indicator already springs open on press; drop the ripple drawn inside it.
+            CompositionLocalProvider(LocalRippleConfiguration provides null) {
+                ShortNavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+                    ShortNavigationBarItem(
+                        selected = tab == MainTab.HOME,
+                        onClick = { selectTab(MainTab.HOME) },
+                        modifier = Modifier.testTag("home"),
+                        icon = { Icon(Icons.Default.Home, contentDescription = null) },
+                        label = { Text(stringResource(R.string.home)) }
+                    )
+                    ShortNavigationBarItem(
+                        selected = tab == MainTab.ACCOUNTS,
+                        onClick = { selectTab(MainTab.ACCOUNTS) },
+                        modifier = Modifier.testTag("accounts"),
+                        icon = { Icon(Icons.Default.AccountBalanceWallet, contentDescription = null) },
+                        label = { Text(stringResource(R.string.accounts)) }
+                    )
+                    ShortNavigationBarItem(
+                        selected = tab == MainTab.CATEGORIES,
+                        onClick = { selectTab(MainTab.CATEGORIES) },
+                        modifier = Modifier.testTag("categories"),
+                        icon = { Icon(Icons.Default.Category, contentDescription = null) },
+                        label = { Text(stringResource(R.string.categories)) }
+                    )
+                }
             }
         },
         floatingActionButton = {
@@ -260,7 +276,7 @@ private fun MainShell(
                                 interactionSource = null,
                                 indication = null,
                                 onClickLabel = stringResource(R.string.close)
-                            ) { expanded = false }
+                            ) { setExpanded(false) }
                             .testTag("fab_menu_scrim")
                     )
                 }
@@ -272,7 +288,7 @@ private fun MainShell(
                         ToggleFloatingActionButton(
                             modifier = Modifier.testTag("fab_add"),
                             checked = expanded,
-                            onCheckedChange = { expanded = it }
+                            onCheckedChange = setExpanded
                         ) {
                             val icon by remember {
                                 derivedStateOf {
@@ -294,34 +310,22 @@ private fun MainShell(
                     }
                 ) {
                     FloatingActionButtonMenuItem(
-                        onClick = {
-                            expanded = false
-                            onAddTransfer()
-                        },
+                        onClick = { pickMenuItem(onAddTransfer) },
                         text = { Text(stringResource(R.string.transfer)) },
                         icon = { Icon(Icons.Default.SwapHoriz, contentDescription = null) }
                     )
                     FloatingActionButtonMenuItem(
-                        onClick = {
-                            expanded = false
-                            onAddExpense()
-                        },
+                        onClick = { pickMenuItem(onAddExpense) },
                         text = { Text(stringResource(R.string.add_expense)) },
                         icon = { Icon(Icons.Default.ArrowUpward, contentDescription = null) }
                     )
                     FloatingActionButtonMenuItem(
-                        onClick = {
-                            expanded = false
-                            onAddIncome()
-                        },
+                        onClick = { pickMenuItem(onAddIncome) },
                         text = { Text(stringResource(R.string.add_income)) },
                         icon = { Icon(Icons.Default.ArrowDownward, contentDescription = null) }
                     )
                     FloatingActionButtonMenuItem(
-                        onClick = {
-                            expanded = false
-                            onAddPlannedPayment()
-                        },
+                        onClick = { pickMenuItem(onAddPlannedPayment) },
                         text = { Text(stringResource(R.string.add_planned_payment)) },
                         icon = { Icon(Icons.Default.EventRepeat, contentDescription = null) }
                     )

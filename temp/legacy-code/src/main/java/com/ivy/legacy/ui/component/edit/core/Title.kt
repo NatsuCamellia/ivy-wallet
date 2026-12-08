@@ -18,6 +18,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -80,8 +82,10 @@ fun Title(
         if (WindowInsets.isImeVisible && suggestions.isNotEmpty()) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (suggestion in suggestions.take(SUGGESTIONS_LIMIT)) {
+                    val haptics = LocalHapticFeedback.current
                     SuggestionChip(
                         onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
                             setTitleTextFieldValue(selectEndTextFieldValue(suggestion))
                             onTitleChange(suggestion)
                             coroutineScope.launch {

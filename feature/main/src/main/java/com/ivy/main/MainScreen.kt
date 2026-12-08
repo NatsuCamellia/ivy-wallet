@@ -28,6 +28,7 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonMenu
 import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
@@ -37,6 +38,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.ToggleFloatingActionButtonDefaults.animateIcon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
@@ -209,28 +211,31 @@ private fun MainShell(
         contentWindowInsets = ScaffoldDefaults.contentWindowInsets
             .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
         bottomBar = {
-            ShortNavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                ShortNavigationBarItem(
-                    selected = tab == MainTab.HOME,
-                    onClick = { selectTab(MainTab.HOME) },
-                    modifier = Modifier.testTag("home"),
-                    icon = { Icon(Icons.Default.Home, contentDescription = null) },
-                    label = { Text(stringResource(R.string.home)) }
-                )
-                ShortNavigationBarItem(
-                    selected = tab == MainTab.ACCOUNTS,
-                    onClick = { selectTab(MainTab.ACCOUNTS) },
-                    modifier = Modifier.testTag("accounts"),
-                    icon = { Icon(Icons.Default.AccountBalanceWallet, contentDescription = null) },
-                    label = { Text(stringResource(R.string.accounts)) }
-                )
-                ShortNavigationBarItem(
-                    selected = tab == MainTab.CATEGORIES,
-                    onClick = { selectTab(MainTab.CATEGORIES) },
-                    modifier = Modifier.testTag("categories"),
-                    icon = { Icon(Icons.Default.Category, contentDescription = null) },
-                    label = { Text(stringResource(R.string.categories)) }
-                )
+            // The Expressive indicator already springs open on press; drop the ripple drawn inside it.
+            CompositionLocalProvider(LocalRippleConfiguration provides null) {
+                ShortNavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+                    ShortNavigationBarItem(
+                        selected = tab == MainTab.HOME,
+                        onClick = { selectTab(MainTab.HOME) },
+                        modifier = Modifier.testTag("home"),
+                        icon = { Icon(Icons.Default.Home, contentDescription = null) },
+                        label = { Text(stringResource(R.string.home)) }
+                    )
+                    ShortNavigationBarItem(
+                        selected = tab == MainTab.ACCOUNTS,
+                        onClick = { selectTab(MainTab.ACCOUNTS) },
+                        modifier = Modifier.testTag("accounts"),
+                        icon = { Icon(Icons.Default.AccountBalanceWallet, contentDescription = null) },
+                        label = { Text(stringResource(R.string.accounts)) }
+                    )
+                    ShortNavigationBarItem(
+                        selected = tab == MainTab.CATEGORIES,
+                        onClick = { selectTab(MainTab.CATEGORIES) },
+                        modifier = Modifier.testTag("categories"),
+                        icon = { Icon(Icons.Default.Category, contentDescription = null) },
+                        label = { Text(stringResource(R.string.categories)) }
+                    )
+                }
             }
         },
         floatingActionButton = {

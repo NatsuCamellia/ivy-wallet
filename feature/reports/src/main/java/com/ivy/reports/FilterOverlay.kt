@@ -33,6 +33,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -349,9 +351,13 @@ private fun TypeFilter(
         ChipRow {
             TransactionType.entries.forEach { type ->
                 val selected = types.contains(type)
+                val haptics = LocalHapticFeedback.current
                 FilterChip(
                     selected = selected,
                     onClick = {
+                        haptics.performHapticFeedback(
+                            if (selected) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn
+                        )
                         onChange {
                             if (selected) {
                                 it.copy(trnTypes = it.trnTypes.filter { t -> t != type })
@@ -400,8 +406,12 @@ private fun PeriodFilter(
         title = stringResource(R.string.time_period),
         error = stringResource(R.string.filter_error_period).takeIf { filter?.period == null },
     ) {
+        val haptics = LocalHapticFeedback.current
         AssistChip(
-            onClick = onShowPeriodChooserModal,
+            onClick = {
+                haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                onShowPeriodChooserModal()
+            },
             label = {
                 Text(
                     filter?.period?.toDisplayLong(
@@ -444,9 +454,17 @@ private fun AccountsFilter(
     ) {
         ChipRow {
             allAccounts.forEach { account ->
+                val haptics = LocalHapticFeedback.current
                 FilterChip(
                     selected = selected.contains(account),
                     onClick = {
+                        haptics.performHapticFeedback(
+                            if (selected.contains(account)) {
+                                HapticFeedbackType.ToggleOff
+                            } else {
+                                HapticFeedbackType.ToggleOn
+                            }
+                        )
                         onChange {
                             if (it.accounts.contains(account)) {
                                 it.copy(accounts = it.accounts.filter { a -> a != account })
@@ -491,9 +509,17 @@ private fun CategoriesFilter(
     ) {
         ChipRow {
             allCategories.forEach { category ->
+                val haptics = LocalHapticFeedback.current
                 FilterChip(
                     selected = selected.contains(category),
                     onClick = {
+                        haptics.performHapticFeedback(
+                            if (selected.contains(category)) {
+                                HapticFeedbackType.ToggleOff
+                            } else {
+                                HapticFeedbackType.ToggleOn
+                            }
+                        )
                         onChange {
                             if (it.categories.contains(category)) {
                                 it.copy(categories = it.categories.filter { c -> c != category })
@@ -543,8 +569,12 @@ private fun AmountFilter(
         error = stringResource(R.string.filter_error_amount_range).takeIf { min != null && max != null && min > max },
     ) {
         ChipRow {
+            val haptics = LocalHapticFeedback.current
             AssistChip(
-                onClick = onShowMinAmountModal,
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                    onShowMinAmountModal()
+                },
                 label = {
                     Text(
                         stringResource(
@@ -556,7 +586,10 @@ private fun AmountFilter(
                 modifier = Modifier.testTag("filter_min_amount"),
             )
             AssistChip(
-                onClick = onShowMaxAmountModal,
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                    onShowMaxAmountModal()
+                },
                 label = {
                     Text(
                         stringResource(
@@ -668,9 +701,13 @@ private fun RemovableChip(
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val haptics = LocalHapticFeedback.current
     InputChip(
         selected = false,
-        onClick = onRemove,
+        onClick = {
+            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+            onRemove()
+        },
         label = { Text(text) },
         modifier = modifier,
         trailingIcon = {
@@ -689,8 +726,12 @@ private fun AddChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val haptics = LocalHapticFeedback.current
     AssistChip(
-        onClick = onClick,
+        onClick = {
+            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+            onClick()
+        },
         label = { Text(text) },
         modifier = modifier,
         leadingIcon = {

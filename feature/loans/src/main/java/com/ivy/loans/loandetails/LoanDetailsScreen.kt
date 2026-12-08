@@ -37,7 +37,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -425,8 +427,12 @@ private fun LoanSummary(
 
 @Composable
 private fun AccountChip(account: Account, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val haptics = LocalHapticFeedback.current
     AssistChip(
-        onClick = onClick,
+        onClick = {
+            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+            onClick()
+        },
         label = { Text(account.name) },
         modifier = modifier,
         leadingIcon = {
@@ -517,7 +523,14 @@ private fun LoanRecordRow(
                     )
                 }
                 if (record.interest) {
-                    AssistChip(onClick = onClick, label = { Text(stringResource(R.string.interest)) })
+                    val haptics = LocalHapticFeedback.current
+                    AssistChip(
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                            onClick()
+                        },
+                        label = { Text(stringResource(R.string.interest)) },
+                    )
                 }
             }
         } else {

@@ -16,6 +16,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -41,9 +43,13 @@ internal fun AccountsRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(accounts, key = { it.id }) { account ->
+            val haptics = LocalHapticFeedback.current
             FilterChip(
                 selected = account == selectedAccount,
-                onClick = { onSelectedAccountChange(account) },
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                    onSelectedAccountChange(account)
+                },
                 label = { Text(account.name) },
                 modifier = Modifier.testTag(childrenTestTag),
                 leadingIcon = {
@@ -58,8 +64,12 @@ internal fun AccountsRow(
         }
 
         item(key = "add_account") {
+            val haptics = LocalHapticFeedback.current
             AssistChip(
-                onClick = onAddNewAccount,
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                    onAddNewAccount()
+                },
                 label = { Text(stringResource(R.string.add_account)) },
                 leadingIcon = {
                     Icon(

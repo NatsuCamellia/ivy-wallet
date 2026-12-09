@@ -10,13 +10,5 @@ object Constants {
 
     const val URL_GITHUB_NEW_ISSUE = "https://github.com/NatsuCamellia/ivy-wallet/issues/new"
 
-    const val URL_IVY_TELEGRAM_INVITE = "https://t.me/+ETavgioAvWg4NThk"
-
     const val CATEGORY_UNSPECIFIED_NAME = "Unspecified"
-
-    const val URL_IVY_CONTRIBUTORS =
-        "https://github.com/Ivy-Apps/ivy-wallet#contributors-wall"
-
-    const val URL_GITHUB_SPONSORS =
-        "https://github.com/sponsors/Ivy-Apps"
 }

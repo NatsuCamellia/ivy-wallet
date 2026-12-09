@@ -33,17 +33,6 @@ The app contains no analytics, advertising, tracking or crash reporting SDKs.
 The app uses notifications for reminders and the internet for exchange rates. It does not request location, contacts,
 camera or microphone access.
 
-## Children
-
-The app collects no data from anyone, including children under 13.
-
-## Changes
-
-This policy may be updated; the current version is always the one in this repository, and its history shows every
-change.
-
-This policy is effective as of 2026-12-09.
-
 ## Contact
 
 Questions or suggestions: open an issue at <https://github.com/NatsuCamellia/ivy-wallet/issues>.

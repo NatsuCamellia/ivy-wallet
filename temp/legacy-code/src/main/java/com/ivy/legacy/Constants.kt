@@ -2,7 +2,7 @@ package com.ivy.legacy
 
 object Constants {
     const val URL_TC =
-        "https://github.com/NatsuCamellia/ivy-wallet/blob/main/docs/legal/TERMS.md"
+        "https://github.com/NatsuCamellia/ivy-wallet/blob/main/LICENSE"
     const val URL_PRIVACY_POLICY =
         "https://github.com/NatsuCamellia/ivy-wallet/blob/main/docs/legal/PRIVACY.md"
 

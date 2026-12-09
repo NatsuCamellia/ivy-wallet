@@ -4,7 +4,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.EventRepeat
 import androidx.compose.material.icons.filled.PieChart
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Widgets
 import com.ivy.base.legacy.SharedPrefs
 import com.ivy.base.legacy.stringRes
@@ -129,21 +128,6 @@ class CustomerJourneyCardsProvider @Inject constructor(
       hasDismiss = true,
       onAction = { navigation, _, _ ->
         navigation.navigateTo(PieChartStatisticScreen(type = TransactionType.EXPENSE))
-      }
-    )
-
-    fun rateUsCard() = CustomerJourneyCardModel(
-      id = "rate_us",
-      condition = { trnCount, _, _, _ ->
-        trnCount >= 10
-      },
-      title = stringRes(R.string.review_ivy_wallet),
-      description = stringRes(R.string.review_ivy_wallet_description),
-      cta = stringRes(R.string.rate_us_on_google_play),
-      ctaIcon = Icons.Default.Star,
-      hasDismiss = true,
-      onAction = { _, _, ivyActivity ->
-        ivyActivity.reviewIvyWallet(dismissReviewCard = true)
       }
     )
   }

@@ -22,8 +22,6 @@ private class FakeRootScreenContext(base: Context) : ContextWrapper(base), RootS
     override val buildVersionName = "1.0.0"
     override val buildVersionCode = 1
 
-    override fun reviewIvyWallet(dismissReviewCard: Boolean): Unit = Unit
-    override fun shareIvyWallet(): Unit = Unit
     override fun openUrlInBrowser(url: String): Unit = Unit
     override fun shareCSVFile(fileUri: Uri): Unit = Unit
     override fun shareZipFile(fileUri: Uri): Unit = Unit

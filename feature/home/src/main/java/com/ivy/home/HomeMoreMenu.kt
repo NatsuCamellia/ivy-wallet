@@ -134,7 +134,6 @@ private fun MoreMenuContent(
                 Text(stringResource(R.string.savings_goal))
             }
         }
-
     }
 }
 

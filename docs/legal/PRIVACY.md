@@ -30,8 +30,8 @@ The app contains no analytics, advertising, tracking or crash reporting SDKs.
 
 ## Permissions
 
-The app uses notifications for reminders and the internet for exchange rates. Its manifest still lists location
-permissions inherited from the original Ivy Wallet, but the app never asks for them and never reads your location.
+The app uses notifications for reminders and the internet for exchange rates. It does not request location, contacts,
+camera or microphone access.
 
 ## Children
 

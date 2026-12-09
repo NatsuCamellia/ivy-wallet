@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Help
 import androidx.compose.material.icons.outlined.AttachMoney
 import androidx.compose.material.icons.outlined.Attribution
 import androidx.compose.material.icons.outlined.Backup
@@ -30,7 +29,6 @@ import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.People
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Science
@@ -78,13 +76,11 @@ import com.ivy.legacy.ui.WalletPreview
 import com.ivy.legacy.ui.component.icon
 import com.ivy.legacy.ui.component.label
 import com.ivy.navigation.AttributionsScreen
-import com.ivy.navigation.ContributorsScreen
 import com.ivy.navigation.ExchangeRatesScreen
 import com.ivy.navigation.FeaturesScreen
 import com.ivy.navigation.ImportScreen
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.NavigationRoot
-import com.ivy.navigation.ReleasesScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
 import com.ivy.ui.R
@@ -422,7 +418,7 @@ private fun AboutSupportGroup(versionName: String) {
                 icon = Icons.Outlined.Info,
                 title = stringResource(R.string.version),
                 supporting = versionName,
-                onClick = { nav.navigateTo(ReleasesScreen) },
+                onClick = null,
             ),
             SettingsItem(
                 icon = Icons.Outlined.Code,
@@ -438,16 +434,6 @@ private fun AboutSupportGroup(versionName: String) {
                 icon = Icons.Outlined.Lightbulb,
                 title = stringResource(R.string.request_a_feature),
                 onClick = { uriHandler.openUri(Constants.URL_GITHUB_NEW_ISSUE) },
-            ),
-            SettingsItem(
-                icon = Icons.AutoMirrored.Outlined.Help,
-                title = stringResource(R.string.help_center),
-                onClick = { uriHandler.openUri(Constants.URL_HELP_CENTER) },
-            ),
-            SettingsItem(
-                icon = Icons.Outlined.People,
-                title = stringResource(R.string.project_contributors),
-                onClick = { nav.navigateTo(ContributorsScreen) },
             ),
             SettingsItem(
                 icon = Icons.Outlined.Attribution,
@@ -597,7 +583,8 @@ private fun ConfirmDeleteDialog(
 private class SettingsItem(
     val icon: ImageVector,
     val title: String,
-    val onClick: () -> Unit,
+    /** Null renders an informational row that cannot be clicked. */
+    val onClick: (() -> Unit)?,
     val supporting: String? = null,
     val checked: Boolean? = null,
     val destructive: Boolean = false,
@@ -645,13 +632,22 @@ private fun SettingsRow(
             checked = item.checked,
             onCheckedChange = {
                 haptics.performHapticFeedback(if (it) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
-                item.onClick()
+                item.onClick?.invoke()
             },
             shapes = shapes,
             colors = colors,
             modifier = modifier.semantics { role = Role.Switch }.then(item.modifier),
             leadingContent = leading,
             trailingContent = { Switch(checked = item.checked, onCheckedChange = null) },
+            supportingContent = supporting,
+            content = headline,
+        )
+    } else if (item.onClick == null) {
+        SegmentedListItem(
+            shapes = shapes,
+            colors = colors,
+            modifier = modifier.then(item.modifier),
+            leadingContent = leading,
             supportingContent = supporting,
             content = headline,
         )

@@ -78,7 +78,7 @@ class AttributionsProvider @Inject constructor() {
         ),
         AttributionItem.Attribution(
             name = "Github Actions",
-            link = "https://github.com/Ivy-Apps/ivy-wallet/actions"
+            link = "https://github.com/features/actions"
         ),
         AttributionItem.Attribution(
             name = "Timber",

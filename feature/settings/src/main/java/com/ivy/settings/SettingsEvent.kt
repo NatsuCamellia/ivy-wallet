@@ -20,4 +20,5 @@ sealed interface SettingsEvent {
     data object DeleteCloudUserData : SettingsEvent
     data object DeleteAllUserData : SettingsEvent
     data object SwitchLanguage : SettingsEvent
+    data class SetFeature(val feature: BehaviorFeature, val enabled: Boolean) : SettingsEvent
 }

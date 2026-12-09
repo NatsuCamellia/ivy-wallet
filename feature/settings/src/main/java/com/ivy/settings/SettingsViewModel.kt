@@ -30,6 +30,7 @@ import com.ivy.legacy.utils.getISOFormattedDateTime
 import com.ivy.legacy.utils.ioThread
 import com.ivy.legacy.utils.timeNowUTC
 import com.ivy.legacy.utils.uiThread
+import com.ivy.domain.features.Features
 import com.ivy.ui.ComposeViewModel
 import com.ivy.wallet.domain.action.global.StartDayOfMonthAct
 import com.ivy.wallet.domain.action.global.UpdateStartDayOfMonthAct
@@ -57,6 +58,7 @@ class SettingsViewModel @Inject constructor(
     private val updateSettingsAct: UpdateSettingsAct,
     private val settingsWriter: WriteSettingsDao,
     private val exportCsvUseCase: ExportCsvUseCase,
+    private val features: Features,
     @ApplicationContext private val context: Context
 ) : ComposeViewModel<SettingsState, SettingsEvent>() {
 
@@ -88,7 +90,11 @@ class SettingsViewModel @Inject constructor(
             startDateOfMonth = getStartDateOfMonth(),
             progressState = getProgressState(),
             hideIncome = getHideIncome(),
-            languageOptionVisible = isLanguageOptionVisible()
+            languageOptionVisible = isLanguageOptionVisible(),
+            sortCategoriesAscending = features.sortCategoriesAscending.asEnabledState(),
+            showTitleSuggestions = features.showTitleSuggestions.asEnabledState(),
+            hideAccountsTotal = features.hideTotalBalance.asEnabledState(),
+            standardKeypadLayout = features.standardKeypadLayout.asEnabledState(),
         )
     }
 
@@ -233,7 +239,18 @@ class SettingsViewModel @Inject constructor(
             SettingsEvent.DeleteCloudUserData -> deleteCloudUserData()
             SettingsEvent.DeleteAllUserData -> deleteAllUserData()
             SettingsEvent.SwitchLanguage -> switchLanguage()
+            is SettingsEvent.SetFeature -> setFeature(event.feature, event.enabled)
         }
+    }
+
+    private fun setFeature(feature: BehaviorFeature, enabled: Boolean) {
+        val flag = when (feature) {
+            BehaviorFeature.SortCategoriesAscending -> features.sortCategoriesAscending
+            BehaviorFeature.ShowTitleSuggestions -> features.showTitleSuggestions
+            BehaviorFeature.HideAccountsTotal -> features.hideTotalBalance
+            BehaviorFeature.StandardKeypadLayout -> features.standardKeypadLayout
+        }
+        viewModelScope.launch { flag.set(context, enabled) }
     }
 
     private fun setCurrency(newCurrency: String) {

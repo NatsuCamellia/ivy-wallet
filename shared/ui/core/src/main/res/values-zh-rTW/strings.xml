@@ -366,7 +366,7 @@
     <string name="note_transaction_associated_with_loan_record_of_loan">注意: 此交易與借貸的借貸記錄關聯: %1$s\n您正在嘗試將與借貸記錄關聯的帳戶更改為不同貨幣的帳戶\n借貸記錄將根據今天重新計算\的貨幣匯率</string>
     <string name="note_you_are_trying_to_change_the_account_associated_with_the_loan">注意: 您正在嘗試將與借貸關聯的帳戶: %1$s 更改為不同貨幣的帳戶，\n所有借貸記錄將根據今天的貨幣匯率重新計算</string>
     <string name="attributions">屬性</string>
-    <string name="do_not_use_for_backup_purposes">⚠\uFE0F 不要用於備份目的</string>
+    <string name="do_not_use_for_backup_purposes">不要用於備份目的</string>
     <string name="done">完成</string>
     <string name="try_again">再試一次</string>
     <string name="you_can_see_a_piechart">點擊上面對應的卡片即可查看您的收入和支出的圓餅圖!</string>
@@ -383,7 +383,6 @@
     <string name="select_tags">選擇標籤</string>
     <string name="bill_paid">您的 %1$s %2$s 帳單已支付</string>
     <string name="language">語言</string>
-    <string name="advanced_features">進階功能</string>
     <string name="currency">貨幣</string>
     <string name="theme">主題</string>
     <string name="version">版本</string>
@@ -481,4 +480,12 @@
     <string name="no_exchange_rates_description">同步後就會顯示匯率，也可以用「新增匯率」自行新增。</string>
     <string name="no_exchange_rates_match">沒有符合的結果</string>
     <string name="no_exchange_rates_for_search">沒有符合搜尋的貨幣。</string>
+    <string name="feature_sort_categories">類別依 A–Z 排序</string>
+    <string name="feature_sort_categories_description">新增交易時，類別依字母順序排列</string>
+    <string name="feature_title_suggestions">建議過去的標題</string>
+    <string name="feature_title_suggestions_description">輸入新交易時，建議以前用過的標題</string>
+    <string name="feature_hide_accounts_total">隱藏帳戶總額</string>
+    <string name="feature_hide_accounts_total_description">在帳戶分頁隱藏總餘額摘要</string>
+    <string name="feature_standard_keypad">標準鍵盤配置</string>
+    <string name="feature_standard_keypad_description">改用電話式 1-2-3 數字鍵盤，而非計算機配置</string>
 </resources>

@@ -13,5 +13,17 @@ data class SettingsState(
     val treatTransfersAsIncomeExpense: Boolean,
     val startDateOfMonth: String,
     val progressState: Boolean,
-    val languageOptionVisible: Boolean
+    val languageOptionVisible: Boolean,
+    val sortCategoriesAscending: Boolean = false,
+    val showTitleSuggestions: Boolean = true,
+    val hideAccountsTotal: Boolean = false,
+    val standardKeypadLayout: Boolean = false,
 )
+
+/** The feature flags shown as switches on the Behavior page. */
+enum class BehaviorFeature {
+    SortCategoriesAscending,
+    ShowTitleSuggestions,
+    HideAccountsTotal,
+    StandardKeypadLayout,
+}

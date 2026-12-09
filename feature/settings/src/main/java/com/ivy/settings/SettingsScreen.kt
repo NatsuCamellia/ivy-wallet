@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Sort
+import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.AttachMoney
 import androidx.compose.material.icons.outlined.Attribution
 import androidx.compose.material.icons.outlined.Backup
@@ -19,8 +21,10 @@ import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.CurrencyExchange
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Dialpad
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.FileUpload
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.ImportExport
 import androidx.compose.material.icons.outlined.Info
@@ -31,7 +35,6 @@ import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.PrivacyTip
-import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.VisibilityOff
@@ -77,7 +80,6 @@ import com.ivy.legacy.ui.component.icon
 import com.ivy.legacy.ui.component.label
 import com.ivy.navigation.AttributionsScreen
 import com.ivy.navigation.ExchangeRatesScreen
-import com.ivy.navigation.FeaturesScreen
 import com.ivy.navigation.ImportScreen
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.NavigationRoot
@@ -337,9 +339,51 @@ private fun BehaviorGroup(
                 onClick = { nav.navigateTo(ExchangeRatesScreen) },
             ),
             SettingsItem(
-                icon = Icons.Outlined.Science,
-                title = stringResource(R.string.advanced_features),
-                onClick = { nav.navigateTo(FeaturesScreen) },
+                icon = Icons.AutoMirrored.Outlined.Sort,
+                title = stringResource(R.string.feature_sort_categories),
+                supporting = stringResource(R.string.feature_sort_categories_description),
+                checked = state.sortCategoriesAscending,
+                onClick = {
+                    onEvent(
+                        SettingsEvent.SetFeature(
+                            BehaviorFeature.SortCategoriesAscending,
+                            !state.sortCategoriesAscending
+                        )
+                    )
+                },
+            ),
+            SettingsItem(
+                icon = Icons.Outlined.History,
+                title = stringResource(R.string.feature_title_suggestions),
+                supporting = stringResource(R.string.feature_title_suggestions_description),
+                checked = state.showTitleSuggestions,
+                onClick = {
+                    onEvent(
+                        SettingsEvent.SetFeature(BehaviorFeature.ShowTitleSuggestions, !state.showTitleSuggestions)
+                    )
+                },
+            ),
+            SettingsItem(
+                icon = Icons.Outlined.AccountBalanceWallet,
+                title = stringResource(R.string.feature_hide_accounts_total),
+                supporting = stringResource(R.string.feature_hide_accounts_total_description),
+                checked = state.hideAccountsTotal,
+                onClick = {
+                    onEvent(
+                        SettingsEvent.SetFeature(BehaviorFeature.HideAccountsTotal, !state.hideAccountsTotal)
+                    )
+                },
+            ),
+            SettingsItem(
+                icon = Icons.Outlined.Dialpad,
+                title = stringResource(R.string.feature_standard_keypad),
+                supporting = stringResource(R.string.feature_standard_keypad_description),
+                checked = state.standardKeypadLayout,
+                onClick = {
+                    onEvent(
+                        SettingsEvent.SetFeature(BehaviorFeature.StandardKeypadLayout, !state.standardKeypadLayout)
+                    )
+                },
             ),
         )
     )

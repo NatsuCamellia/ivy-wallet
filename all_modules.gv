@@ -6,7 +6,6 @@ digraph G {
 ":app" -> ":feature:disclaimer"
 ":app" -> ":feature:edit-transaction" [color=red style=bold]
 ":app" -> ":feature:exchange-rates"
-":app" -> ":feature:features"
 ":app" -> ":feature:home"
 ":app" -> ":feature:import-data"
 ":app" -> ":feature:loans"
@@ -62,10 +61,6 @@ digraph G {
 ":feature:exchange-rates" -> ":shared:ui:core"
 ":feature:exchange-rates" -> ":shared:ui:navigation"
 ":feature:exchange-rates" -> ":temp:legacy-code"
-":feature:features" -> ":shared:base"
-":feature:features" -> ":shared:domain"
-":feature:features" -> ":shared:ui:core"
-":feature:features" -> ":shared:ui:navigation"
 ":feature:home" -> ":shared:base"
 ":feature:home" -> ":shared:data:core"
 ":feature:home" -> ":shared:domain"

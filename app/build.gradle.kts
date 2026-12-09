@@ -134,7 +134,6 @@ dependencies {
     implementation(projects.feature.disclaimer)
     implementation(projects.feature.editTransaction)
     implementation(projects.feature.exchangeRates)
-    implementation(projects.feature.features)
     implementation(projects.feature.home)
     implementation(projects.feature.importData)
     implementation(projects.feature.loans)

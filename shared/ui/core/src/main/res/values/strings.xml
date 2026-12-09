@@ -417,7 +417,7 @@
     <string name="note_transaction_associated_with_loan_record_of_loan">Note: This transaction is associated with a Loan Record of Loan : %1$s\nYou are trying to change the account associated with the loan record to an account of different currency\n The Loan Record will be re-calculated based on today\'s currency exchanges rates</string>
     <string name="note_you_are_trying_to_change_the_account_associated_with_the_loan">Note: You are trying to change the account associated with the loan: %1$s with an account of different currency, \nAll the loan records will be re-calculated based on today\'s currency exchanges rates</string>
     <string name="attributions">Attributions</string>
-    <string name="do_not_use_for_backup_purposes">⚠\uFE0F Not intended for backup use</string>
+    <string name="do_not_use_for_backup_purposes">Not intended for backup use</string>
     <string name="done">Done</string>
     <string name="try_again">Try again</string>
     <string name="you_can_see_a_piechart">Tap the appropriate card above to view a pie chart of your income and expenses!</string>
@@ -434,7 +434,6 @@
     <string name="select_tags">Select Tags</string>
     <string name="bill_paid">Your bill for %1$s %2$s has been paid</string>
     <string name="language">Language</string>
-    <string name="advanced_features">Advanced features</string>
     <string name="close">Close</string>
     <string name="open_balance">Open balance</string>
     <string name="show_balance">Show balance</string>
@@ -481,4 +480,12 @@
     <string name="net_worth_monthly_change">Monthly change</string>
     <string name="net_worth_empty">Add a transaction to see your net worth over time.</string>
     <string name="net_worth_chart_description">%1$s: from %2$s to %3$s</string>
+    <string name="feature_sort_categories">Sort categories A–Z</string>
+    <string name="feature_sort_categories_description">List categories alphabetically when adding a transaction</string>
+    <string name="feature_title_suggestions">Suggest previous titles</string>
+    <string name="feature_title_suggestions_description">Suggest titles of past transactions while you type a new one</string>
+    <string name="feature_hide_accounts_total">Hide accounts total</string>
+    <string name="feature_hide_accounts_total_description">Hide the total balance summary on the Accounts tab</string>
+    <string name="feature_standard_keypad">Standard keypad layout</string>
+    <string name="feature_standard_keypad_description">Use the phone-style 1-2-3 keypad instead of the calculator layout</string>
 </resources>

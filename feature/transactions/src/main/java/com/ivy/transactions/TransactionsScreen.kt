@@ -44,7 +44,6 @@ import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.legacy.Constants
 import com.ivy.legacy.data.AppBaseData
 import com.ivy.legacy.data.LegacyDueSection
 import com.ivy.legacy.data.model.Month
@@ -501,7 +500,7 @@ private fun TransactionsTopBar(
     val name = when {
         account != null -> account.name
         category != null -> category.name.value
-        else -> Constants.CATEGORY_UNSPECIFIED_NAME
+        else -> stringResource(R.string.unspecified)
     }
 
     LargeFlexibleTopAppBar(

@@ -1,12 +1,13 @@
 package com.ivy.attributions
 
+import com.ivy.ui.R
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import javax.inject.Inject
 
 class AttributionsProvider @Inject constructor() {
     private val attributionItems = persistentListOf(
-        AttributionItem.Divider(sectionName = "Icons"),
+        AttributionItem.Divider(sectionName = R.string.attributions_icons),
         AttributionItem.Attribution(name = "iconsax", link = "https://iconsax.io"),
         AttributionItem.Attribution(
             name = "Material Symbols Google",
@@ -17,7 +18,7 @@ class AttributionsProvider @Inject constructor() {
             link = "https://github.com/krystonschwarze/coolicons"
         ),
 
-        AttributionItem.Divider(sectionName = "Fonts"),
+        AttributionItem.Divider(sectionName = R.string.attributions_fonts),
         AttributionItem.Attribution(
             name = "Open Sans",
             link = "https://fonts.google.com/specimen/Open+Sans"
@@ -27,7 +28,7 @@ class AttributionsProvider @Inject constructor() {
             link = "https://fonts.google.com/specimen/Nunito+Sans?query=nunito"
         ),
 
-        AttributionItem.Divider(sectionName = "Tech Stack"),
+        AttributionItem.Divider(sectionName = R.string.attributions_tech_stack),
         AttributionItem.Attribution(
             name = "Kotlin",
             link = "https://kotlinlang.org"
@@ -78,7 +79,7 @@ class AttributionsProvider @Inject constructor() {
         ),
         AttributionItem.Attribution(
             name = "Github Actions",
-            link = "https://github.com/Ivy-Apps/ivy-wallet/actions"
+            link = "https://github.com/features/actions"
         ),
         AttributionItem.Attribution(
             name = "Timber",

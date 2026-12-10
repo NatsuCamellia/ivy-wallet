@@ -418,7 +418,7 @@ fun SortModal(
                                 null
                             },
                         ) {
-                            Text(sortOrder.displayName)
+                            Text(stringResource(sortOrder.displayName))
                         }
                     }
                 }

@@ -31,7 +31,6 @@ import com.ivy.ui.R
 import com.ivy.ui.component.BackButton
 import com.ivy.ui.theme.WalletTheme
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun AttributionsScreenImpl(
@@ -104,7 +103,7 @@ private fun AttributionLayout(
 
         is AttributionItem.Divider -> {
             Spacer(modifier = Modifier.height(12.dp))
-            AttributionsSectionDivider(text = attributionItem.sectionName)
+            AttributionsSectionDivider(text = stringResource(attributionItem.sectionName))
         }
     }
 }
@@ -142,27 +141,7 @@ private fun AttributionsSectionDivider(
 @Preview
 @Composable
 private fun AttributionsUIPreview(isDark: Boolean = false) {
-    val attributionItems = persistentListOf<AttributionItem>(
-        AttributionItem.Divider(sectionName = stringResource(R.string.icons)),
-        AttributionItem.Attribution(name = "iconsax", link = "https://iconsax.io"),
-        AttributionItem.Attribution(
-            name = "Material Symbols Google",
-            link = "https://fonts.google.com/icons"
-        ),
-        AttributionItem.Attribution(
-            name = "coolicons",
-            link = "https://github.com/krystonschwarze/coolicons"
-        ),
-        AttributionItem.Divider(sectionName = stringResource(R.string.fonts)),
-        AttributionItem.Attribution(
-            name = "Open Sans",
-            link = "https://fonts.google.com/specimen/Open+Sans"
-        ),
-        AttributionItem.Attribution(
-            name = "Nunito Sans",
-            link = "https://fonts.google.com/specimen/Nunito+Sans?query=nunito"
-        )
-    )
+    val attributionItems = AttributionsProvider().provideAttributions()
 
     WalletTheme(if (isDark) Theme.DARK else Theme.LIGHT) {
         NavigationRoot(navigation = Navigation()) {

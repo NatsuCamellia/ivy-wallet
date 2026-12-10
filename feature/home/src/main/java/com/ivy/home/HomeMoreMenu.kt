@@ -6,12 +6,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Assessment
-import androidx.compose.material.icons.filled.Category
-import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.EventRepeat
 import androidx.compose.material.icons.filled.PieChart
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -20,8 +17,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -29,15 +24,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.legacy.Theme
-import com.ivy.domain.RootScreen
-import com.ivy.legacy.Constants
 import com.ivy.legacy.ui.WalletPreview
 import com.ivy.legacy.ui.component.AmountText
 import com.ivy.legacy.ui.component.icon
 import com.ivy.legacy.ui.component.label
 import com.ivy.legacy.ui.sheet.ActionSheet
 import com.ivy.legacy.ui.sheet.BufferStatus
-import com.ivy.legacy.utils.openUrl
 import com.ivy.navigation.BudgetScreen
 import com.ivy.navigation.LoansScreen
 import com.ivy.navigation.PlannedPaymentsScreen
@@ -57,7 +49,6 @@ fun MoreMenu(
     onDismiss: () -> Unit,
     onSwitchTheme: () -> Unit,
     onBufferClick: () -> Unit,
-    onCategoriesClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     ActionSheet(
@@ -72,7 +63,6 @@ fun MoreMenu(
             theme = theme,
             onSwitchTheme = onSwitchTheme,
             onBufferClick = onBufferClick,
-            onCategoriesClick = onCategoriesClick,
         )
     }
 }
@@ -85,13 +75,9 @@ private fun MoreMenuContent(
     theme: Theme,
     onSwitchTheme: () -> Unit,
     onBufferClick: () -> Unit,
-    onCategoriesClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val nav = navigation()
-    // The context is only cast when Share is tapped, so the content also renders without a RootScreen host
-    val context = LocalContext.current
-    val uriHandler = LocalUriHandler.current
 
     Column(
         modifier = modifier
@@ -103,13 +89,9 @@ private fun MoreMenuContent(
             MenuEntry(Icons.Default.Settings, stringResource(R.string.settings)) {
                 nav.navigateTo(SettingsScreen)
             },
-            MenuEntry(Icons.Default.Category, stringResource(R.string.categories), onCategoriesClick),
             MenuEntry(theme.icon(), theme.label(), onSwitchTheme),
             MenuEntry(Icons.Default.EventRepeat, stringResource(R.string.planned_payments_inline)) {
                 nav.navigateTo(PlannedPaymentsScreen)
-            },
-            MenuEntry(Icons.Default.Share, stringResource(R.string.share_ivy)) {
-                (context as? RootScreen)?.shareIvyWallet()
             },
             MenuEntry(Icons.Default.Assessment, stringResource(R.string.reports)) {
                 nav.navigateTo(ReportScreen)
@@ -152,15 +134,6 @@ private fun MoreMenuContent(
                 Text(stringResource(R.string.savings_goal))
             }
         }
-
-        MenuGroup {
-            MenuItem(
-                icon = Icons.Default.Code,
-                label = stringResource(R.string.ivy_wallet_open_source),
-                supporting = Constants.URL_IVY_WALLET_REPO,
-                onClick = { openUrl(uriHandler = uriHandler, url = Constants.URL_IVY_WALLET_REPO) }
-            )
-        }
     }
 }
 
@@ -193,7 +166,6 @@ private fun MenuItem(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    supporting: String? = null,
     index: Int = 0,
     count: Int = 1,
 ) {
@@ -202,7 +174,6 @@ private fun MenuItem(
         shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
         modifier = modifier,
         leadingContent = { Icon(imageVector = icon, contentDescription = null) },
-        supportingContent = supporting?.let { { Text(it) } },
     ) {
         Text(label)
     }
@@ -220,7 +191,6 @@ private fun PreviewMoreMenu() {
             onDismiss = {},
             onSwitchTheme = {},
             onBufferClick = {},
-            onCategoriesClick = {}
         )
     }
 }
@@ -237,7 +207,6 @@ fun MoreMenuContentUiTest(isDark: Boolean) {
                 theme = Theme.LIGHT,
                 onSwitchTheme = {},
                 onBufferClick = {},
-                onCategoriesClick = {},
             )
         }
     }

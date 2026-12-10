@@ -9,7 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Help
+import androidx.compose.material.icons.automirrored.outlined.Sort
+import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.AttachMoney
 import androidx.compose.material.icons.outlined.Attribution
 import androidx.compose.material.icons.outlined.Backup
@@ -20,8 +21,10 @@ import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.CurrencyExchange
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Dialpad
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.FileUpload
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.ImportExport
 import androidx.compose.material.icons.outlined.Info
@@ -30,10 +33,8 @@ import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.People
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.PrivacyTip
-import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.VisibilityOff
@@ -78,13 +79,10 @@ import com.ivy.legacy.ui.WalletPreview
 import com.ivy.legacy.ui.component.icon
 import com.ivy.legacy.ui.component.label
 import com.ivy.navigation.AttributionsScreen
-import com.ivy.navigation.ContributorsScreen
 import com.ivy.navigation.ExchangeRatesScreen
-import com.ivy.navigation.FeaturesScreen
 import com.ivy.navigation.ImportScreen
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.NavigationRoot
-import com.ivy.navigation.ReleasesScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
 import com.ivy.ui.R
@@ -341,9 +339,51 @@ private fun BehaviorGroup(
                 onClick = { nav.navigateTo(ExchangeRatesScreen) },
             ),
             SettingsItem(
-                icon = Icons.Outlined.Science,
-                title = stringResource(R.string.advanced_features),
-                onClick = { nav.navigateTo(FeaturesScreen) },
+                icon = Icons.AutoMirrored.Outlined.Sort,
+                title = stringResource(R.string.feature_sort_categories),
+                supporting = stringResource(R.string.feature_sort_categories_description),
+                checked = state.sortCategoriesAscending,
+                onClick = {
+                    onEvent(
+                        SettingsEvent.SetFeature(
+                            BehaviorFeature.SortCategoriesAscending,
+                            !state.sortCategoriesAscending
+                        )
+                    )
+                },
+            ),
+            SettingsItem(
+                icon = Icons.Outlined.History,
+                title = stringResource(R.string.feature_title_suggestions),
+                supporting = stringResource(R.string.feature_title_suggestions_description),
+                checked = state.showTitleSuggestions,
+                onClick = {
+                    onEvent(
+                        SettingsEvent.SetFeature(BehaviorFeature.ShowTitleSuggestions, !state.showTitleSuggestions)
+                    )
+                },
+            ),
+            SettingsItem(
+                icon = Icons.Outlined.AccountBalanceWallet,
+                title = stringResource(R.string.feature_hide_accounts_total),
+                supporting = stringResource(R.string.feature_hide_accounts_total_description),
+                checked = state.hideAccountsTotal,
+                onClick = {
+                    onEvent(
+                        SettingsEvent.SetFeature(BehaviorFeature.HideAccountsTotal, !state.hideAccountsTotal)
+                    )
+                },
+            ),
+            SettingsItem(
+                icon = Icons.Outlined.Dialpad,
+                title = stringResource(R.string.feature_standard_keypad),
+                supporting = stringResource(R.string.feature_standard_keypad_description),
+                checked = state.standardKeypadLayout,
+                onClick = {
+                    onEvent(
+                        SettingsEvent.SetFeature(BehaviorFeature.StandardKeypadLayout, !state.standardKeypadLayout)
+                    )
+                },
             ),
         )
     )
@@ -422,7 +462,7 @@ private fun AboutSupportGroup(versionName: String) {
                 icon = Icons.Outlined.Info,
                 title = stringResource(R.string.version),
                 supporting = versionName,
-                onClick = { nav.navigateTo(ReleasesScreen) },
+                onClick = null,
             ),
             SettingsItem(
                 icon = Icons.Outlined.Code,
@@ -438,16 +478,6 @@ private fun AboutSupportGroup(versionName: String) {
                 icon = Icons.Outlined.Lightbulb,
                 title = stringResource(R.string.request_a_feature),
                 onClick = { uriHandler.openUri(Constants.URL_GITHUB_NEW_ISSUE) },
-            ),
-            SettingsItem(
-                icon = Icons.AutoMirrored.Outlined.Help,
-                title = stringResource(R.string.help_center),
-                onClick = { uriHandler.openUri(Constants.URL_HELP_CENTER) },
-            ),
-            SettingsItem(
-                icon = Icons.Outlined.People,
-                title = stringResource(R.string.project_contributors),
-                onClick = { nav.navigateTo(ContributorsScreen) },
             ),
             SettingsItem(
                 icon = Icons.Outlined.Attribution,
@@ -597,7 +627,8 @@ private fun ConfirmDeleteDialog(
 private class SettingsItem(
     val icon: ImageVector,
     val title: String,
-    val onClick: () -> Unit,
+    /** Null renders an informational row that cannot be clicked. */
+    val onClick: (() -> Unit)?,
     val supporting: String? = null,
     val checked: Boolean? = null,
     val destructive: Boolean = false,
@@ -645,13 +676,22 @@ private fun SettingsRow(
             checked = item.checked,
             onCheckedChange = {
                 haptics.performHapticFeedback(if (it) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
-                item.onClick()
+                item.onClick?.invoke()
             },
             shapes = shapes,
             colors = colors,
             modifier = modifier.semantics { role = Role.Switch }.then(item.modifier),
             leadingContent = leading,
             trailingContent = { Switch(checked = item.checked, onCheckedChange = null) },
+            supportingContent = supporting,
+            content = headline,
+        )
+    } else if (item.onClick == null) {
+        SegmentedListItem(
+            shapes = shapes,
+            colors = colors,
+            modifier = modifier.then(item.modifier),
+            leadingContent = leading,
             supportingContent = supporting,
             content = headline,
         )
@@ -690,6 +730,10 @@ private fun Preview(
                     startDateOfMonth = "1",
                     progressState = false,
                     languageOptionVisible = true,
+                    sortCategoriesAscending = false,
+                    showTitleSuggestions = true,
+                    hideAccountsTotal = false,
+                    standardKeypadLayout = false,
                 ),
                 versionName = "1.0.0 (100)",
                 onEvent = {},

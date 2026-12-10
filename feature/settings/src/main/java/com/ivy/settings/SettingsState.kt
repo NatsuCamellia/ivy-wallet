@@ -14,10 +14,10 @@ data class SettingsState(
     val startDateOfMonth: String,
     val progressState: Boolean,
     val languageOptionVisible: Boolean,
-    val sortCategoriesAscending: Boolean = false,
-    val showTitleSuggestions: Boolean = true,
-    val hideAccountsTotal: Boolean = false,
-    val standardKeypadLayout: Boolean = false,
+    val sortCategoriesAscending: Boolean,
+    val showTitleSuggestions: Boolean,
+    val hideAccountsTotal: Boolean,
+    val standardKeypadLayout: Boolean,
 )
 
 /** The feature flags shown as switches on the Behavior page. */

@@ -103,7 +103,7 @@ private fun AttributionLayout(
 
         is AttributionItem.Divider -> {
             Spacer(modifier = Modifier.height(12.dp))
-            AttributionsSectionDivider(text = attributionItem.sectionName)
+            AttributionsSectionDivider(text = stringResource(attributionItem.sectionName))
         }
     }
 }

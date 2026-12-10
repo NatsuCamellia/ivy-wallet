@@ -20,11 +20,12 @@ import com.ivy.data.repository.ExchangeRatesRepository
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
 import com.ivy.exchangerates.data.RateUi
 import com.ivy.ui.ComposeViewModel
+import com.ivy.ui.R
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
 
 @Stable
 @HiltViewModel
@@ -99,7 +100,7 @@ class ExchangeRatesViewModel @Inject constructor(
             }.onRight {
                 // Sync to fetch the real rate
                 baseCurrency?.let { syncExchangeRatesUseCase.sync(it) }
-            }.onLeft { toaster.show(it) }
+            }.onLeft { toaster.show(R.string.invalid_exchange_rate) }
         }
     }
 
@@ -118,7 +119,7 @@ class ExchangeRatesViewModel @Inject constructor(
                 )
             }.onRight {
                 exchangeRatesRepo.save(it)
-            }.onLeft { toaster.show(it) }
+            }.onLeft { toaster.show(R.string.invalid_exchange_rate) }
         }
     }
 
@@ -133,7 +134,7 @@ class ExchangeRatesViewModel @Inject constructor(
                 )
             }.onRight {
                 exchangeRatesRepo.save(it)
-            }.onLeft { toaster.show(it) }
+            }.onLeft { toaster.show(R.string.invalid_exchange_rate) }
         }
     }
     // endregion

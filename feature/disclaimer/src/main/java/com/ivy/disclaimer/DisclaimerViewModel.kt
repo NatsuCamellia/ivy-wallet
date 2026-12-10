@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.ivy.data.repository.LegalRepository
 import com.ivy.navigation.Navigation
 import com.ivy.ui.ComposeViewModel
+import com.ivy.ui.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
@@ -56,37 +57,11 @@ class DisclaimerViewModel @Inject constructor(
     }
 
     companion object {
-        // LEGAL text - do NOT extract or translate
         val LegalCheckboxes = listOf(
-            CheckboxViewState(
-                text = "I recognize this app is open-source and provided 'as-is' " +
-                        "with no warranties, explicit or implied. " +
-                        "I fully accept all risks of errors, defects, or failures, " +
-                        "using the app solely at my own risk.",
-                checked = false,
-            ),
-            CheckboxViewState(
-                text = "I understand there is no warranty for the accuracy, " +
-                        "reliability, or completeness of my data. " +
-                        "Manual data backup is my responsibility, and I agree to not hold " +
-                        "the app liable for any data loss.",
-                checked = false,
-            ),
-            CheckboxViewState(
-                text = "I hereby release the app developers, contributors, " +
-                        "and distributing company from any liability for " +
-                        "claims, damages, legal fees, or losses, including those resulting " +
-                        "from security breaches or data inaccuracies.",
-                checked = false,
-            ),
-            CheckboxViewState(
-                text = "I am aware and accept that the app may display misleading information " +
-                        "or contain inaccuracies. " +
-                        "I assume full responsibility for verifying the integrity " +
-                        "of financial data and calculations before making " +
-                        "any decisions based on app data.",
-                checked = false,
-            ),
+            CheckboxViewState(text = R.string.disclaimer_term_1, checked = false),
+            CheckboxViewState(text = R.string.disclaimer_term_2, checked = false),
+            CheckboxViewState(text = R.string.disclaimer_term_3, checked = false),
+            CheckboxViewState(text = R.string.disclaimer_term_4, checked = false),
         ).toImmutableList()
     }
 }

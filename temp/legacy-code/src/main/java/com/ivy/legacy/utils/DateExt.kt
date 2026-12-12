@@ -1,5 +1,6 @@
 package com.ivy.legacy.utils
 
+import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import com.ivy.base.legacy.stringRes
@@ -113,7 +114,7 @@ fun LocalDateTime.formatNicelyWithTime(
         }
 
         today.plusDays(1) -> {
-            stringRes(R.string.tomorrow, this.formatLocal(patternNoWeekDay, zone))
+            stringRes(R.string.tomorrow_date, this.formatLocal(patternNoWeekDay, zone))
         }
 
         else -> {
@@ -189,7 +190,7 @@ fun LocalDateTime.formatLocal(
     val localDateTime = this.convertUTCtoLocal(zone)
     return localDateTime.atZone(zone).format(
         DateTimeFormatter
-            .ofPattern(pattern)
+            .ofPattern(localizedPattern(pattern))
             .withLocale(Locale.getDefault())
             .withZone(zone) // this is if you want to display the Zone in the pattern
     )
@@ -231,13 +232,27 @@ fun LocalDateTime.convertLocalToUTC(): LocalDateTime {
     return this.minusSeconds(offset)
 }
 
+private val TextualDateField = Regex("MMM|E")
+
+/**
+ * Reorders a pattern that shows month or weekday names into the current locale's order
+ * (e.g. "dd MMM, yyyy" becomes "MMM dd, yyyy" in English and "yyyy年M月dd日" in Chinese).
+ * Numeric patterns such as the export file name's "yyyyMMdd-HHmm" stay as they are.
+ */
+private fun localizedPattern(pattern: String): String =
+    if (TextualDateField.containsMatchIn(pattern)) {
+        DateFormat.getBestDateTimePattern(Locale.getDefault(), pattern.filter { it.isLetter() })
+    } else {
+        pattern
+    }
+
 fun LocalDate.formatLocal(
     pattern: String = "dd MMM yyyy",
     zone: ZoneId = ZoneOffset.systemDefault()
 ): String {
     return this.format(
         DateTimeFormatter
-            .ofPattern(pattern)
+            .ofPattern(localizedPattern(pattern))
             .withLocale(Locale.getDefault())
             .withZone(zone) // this is if you want to display the Zone in the pattern
     )

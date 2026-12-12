@@ -1,6 +1,7 @@
 package com.ivy.importdata.csv
 
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -17,10 +18,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
@@ -68,9 +69,9 @@ import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.onboarding.viewmodel.OnboardingViewModel
 import com.ivy.ui.R
 import com.ivy.ui.util.thenIf
+import kotlin.math.abs
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
-import kotlin.math.abs
 
 @Composable
 fun CSVScreen(
@@ -276,17 +277,17 @@ private fun <M> MappingCard(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                text = mapping.ivyColumn,
+                text = stringResource(mapping.ivyColumn),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
-                text = mapping.helpInfo,
+                text = stringResource(mapping.helpInfo),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = "Choose a matching CSV column:",
+                text = stringResource(R.string.csv_choose_column),
                 style = MaterialTheme.typography.labelLarge,
             )
             LazyRow(
@@ -341,13 +342,13 @@ private fun MappingStatusLine(
     val (icon, text, color) = when {
         status.success -> Triple(
             Icons.Filled.CheckCircle,
-            "Parsed successfully",
+            stringResource(R.string.csv_parsed_successfully),
             MaterialTheme.colorScheme.tertiary
         )
 
         mapping.required -> Triple(
             Icons.Filled.Error,
-            "Required: choose a column that can be parsed",
+            stringResource(R.string.csv_required_parse),
             MaterialTheme.colorScheme.error
         )
 
@@ -381,19 +382,16 @@ private fun <M> LazyListScope.mappingRow(
     }
 }
 
-fun LazyListScope.sectionDivider(text: String) {
+fun LazyListScope.sectionDivider(@StringRes text: Int) {
     item {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
-                text = text,
+                text = stringResource(text),
                 modifier = Modifier.semantics { heading() },
                 style = MaterialTheme.typography.titleLarge,
             )
             Text(
-                text = """
-                    Match the CSV column with the appropriate Ivy type.
-                    If the parsing is successful the field is marked as parsed.
-                """.trimIndent(),
+                text = stringResource(R.string.csv_mapping_intro),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -407,7 +405,7 @@ fun LazyListScope.importantFields(
     importantFields: ImportantFields,
     onEvent: (CSVEvent) -> Unit,
 ) {
-    sectionDivider("Important")
+    sectionDivider(R.string.csv_section_important)
     mappingRow(
         columns = columns,
         mapping = importantFields.amount,
@@ -479,7 +477,7 @@ private fun AmountMetadata(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(text = "Multiplier", style = MaterialTheme.typography.labelLarge)
+        Text(text = stringResource(R.string.csv_multiplier), style = MaterialTheme.typography.labelLarge)
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -499,7 +497,7 @@ private fun AmountMetadata(
                 text = when {
                     multiplier < 0 -> "/${abs(multiplier)}"
                     multiplier > 1 -> "*${abs(multiplier)}"
-                    else -> "None"
+                    else -> stringResource(R.string.csv_none)
                 },
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary,
@@ -531,23 +529,23 @@ private fun TypeMetadata(
     }
 
     LabelContainsField(
-        label = "Income",
+        label = stringResource(R.string.income),
         value = metadata.income,
         onValueChange = {
             onTypeMetaEvent(metadata.copy(income = it))
         }
     )
     LabelContainsField(
-        label = "Expense",
+        label = stringResource(R.string.expense),
         value = metadata.expense,
         onValueChange = {
             onTypeMetaEvent(metadata.copy(expense = it))
         }
     )
     LabelContainsField(
-        label = "Transfer",
+        label = stringResource(R.string.transfer),
         value = metadata.transfer ?: "",
-        supportingText = "(optional)",
+        supportingText = stringResource(R.string.csv_optional),
         onValueChange = {
             onTypeMetaEvent(metadata.copy(transfer = it))
         }
@@ -573,7 +571,7 @@ fun LabelContainsField(
             onValueChange(it.text)
         },
         modifier = modifier.fillMaxWidth(),
-        label = { Text(text = "$label contains") },
+        label = { Text(text = stringResource(R.string.csv_label_contains, label)) },
         supportingText = supportingText?.let { { Text(text = it) } },
         singleLine = true
     )
@@ -588,14 +586,14 @@ private fun DateMetadataUI(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(text = "Which is first in the format?", style = MaterialTheme.typography.labelLarge)
+        Text(text = stringResource(R.string.csv_date_order), style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
                 selected = metadata == DateMetadata.DateFirst,
                 onClick = {
                     onEvent(CSVEvent.DataMetaChange(DateMetadata.DateFirst))
                 },
-                label = { Text(text = "Date/Day (1,2,3...31)") },
+                label = { Text(text = stringResource(R.string.csv_day_first)) },
                 leadingIcon = if (metadata == DateMetadata.DateFirst) {
                     {
                         Icon(
@@ -613,7 +611,7 @@ private fun DateMetadataUI(
                 onClick = {
                     onEvent(CSVEvent.DataMetaChange(DateMetadata.MonthFirst))
                 },
-                label = { Text(text = "Month (1,2..12 / Jan, Feb..Dec)") },
+                label = { Text(text = stringResource(R.string.csv_month_first)) },
                 leadingIcon = if (metadata == DateMetadata.MonthFirst) {
                     {
                         Icon(
@@ -635,7 +633,7 @@ fun LazyListScope.transferFields(
     transferFields: TransferFields,
     onEvent: (CSVEvent) -> Unit,
 ) {
-    sectionDivider("Transfer fields")
+    sectionDivider(R.string.csv_section_transfer)
     mappingRow(
         columns = columns,
         mapping = transferFields.toAccount,
@@ -690,7 +688,7 @@ fun LazyListScope.optionalFields(
     optionalFields: OptionalFields,
     onEvent: (CSVEvent) -> Unit,
 ) {
-    sectionDivider("Optional fields")
+    sectionDivider(R.string.csv_section_optional)
     mappingRow(
         columns = columns,
         mapping = optionalFields.category,
@@ -744,29 +742,50 @@ private fun previewState(mapped: Boolean, extraColumns: Int): CSVState = CSVStat
     csv = previewCsv(extraColumns),
     important = if (mapped) {
         ImportantFields(
-            amount = ColumnMapping("Amount", "The transaction amount", "Amount", 2, 1, true),
+            amount = ColumnMapping(
+                R.string.csv_column_amount,
+                R.string.csv_column_amount_help,
+                "Amount",
+                2,
+                1,
+                true,
+            ),
             amountStatus = MappingStatus(listOf("-12.5", "1500.0"), true),
             type = ColumnMapping(
-                "Type",
-                "Income or expense",
+                R.string.csv_column_type,
+                R.string.csv_column_type_help,
                 "Amount",
                 2,
                 TrnTypeMetadata(income = "Income", expense = "Expense", transfer = null),
                 true,
             ),
             typeStatus = MappingStatus(listOf("EXPENSE", "INCOME"), true),
-            date = ColumnMapping("Date", "When it happened", "Date", 0, DateMetadata.DateFirst, true),
+            date = ColumnMapping(
+                R.string.csv_column_date,
+                R.string.csv_column_date_help,
+                "Date",
+                0,
+                DateMetadata.DateFirst,
+                true,
+            ),
             dateStatus = MappingStatus(listOf("2023-04-27T00:00", "2023-04-28T00:00"), true),
             account = ColumnMapping(
-                ivyColumn = "Account",
-                helpInfo = "The account name",
+                ivyColumn = R.string.csv_column_account,
+                helpInfo = R.string.csv_column_account_help,
                 name = "Category",
                 index = previewColumn("Category"),
                 metadata = Unit,
                 required = true,
             ),
             accountStatus = MappingStatus(emptyList(), false),
-            accountCurrency = ColumnMapping("Account currency", "Optional currency", "", -1, Unit, false),
+            accountCurrency = ColumnMapping(
+                R.string.csv_column_account_currency,
+                R.string.csv_column_account_currency_help,
+                "",
+                -1,
+                Unit,
+                false,
+            ),
             accountCurrencyStatus = MappingStatus(emptyList(), false),
         )
     } else {
@@ -774,11 +793,32 @@ private fun previewState(mapped: Boolean, extraColumns: Int): CSVState = CSVStat
     },
     transfer = if (mapped) {
         TransferFields(
-            toAccount = ColumnMapping("To account", "The receiving account", "Account", 1, Unit, true),
+            toAccount = ColumnMapping(
+                R.string.csv_column_to_account,
+                R.string.csv_column_to_account_help,
+                "Account",
+                1,
+                Unit,
+                true,
+            ),
             toAccountStatus = MappingStatus(listOf("Cash", "Bank"), true),
-            toAccountCurrency = ColumnMapping("To account currency", "Optional currency", "", -1, Unit, false),
+            toAccountCurrency = ColumnMapping(
+                R.string.csv_column_to_account_currency,
+                R.string.csv_column_to_account_currency_help,
+                "",
+                -1,
+                Unit,
+                false,
+            ),
             toAccountCurrencyStatus = MappingStatus(emptyList(), false),
-            toAmount = ColumnMapping("To amount", "The received amount", "Amount", 2, 10, true),
+            toAmount = ColumnMapping(
+                R.string.csv_column_to_amount,
+                R.string.csv_column_to_amount_help,
+                "Amount",
+                2,
+                10,
+                true,
+            ),
             toAmountStatus = MappingStatus(listOf("-125.0", "15000.0"), true),
         )
     } else {
@@ -787,17 +827,31 @@ private fun previewState(mapped: Boolean, extraColumns: Int): CSVState = CSVStat
     optional = if (mapped) {
         OptionalFields(
             category = ColumnMapping(
-                ivyColumn = "Category",
-                helpInfo = "The category name",
+                ivyColumn = R.string.csv_column_category,
+                helpInfo = R.string.csv_column_category_help,
                 name = "Category",
                 index = previewColumn("Category"),
                 metadata = Unit,
                 required = false,
             ),
             categoryStatus = MappingStatus(listOf("Food", "Salary"), true),
-            title = ColumnMapping("Title", "A short title", "", -1, Unit, false),
+            title = ColumnMapping(
+                R.string.csv_column_title,
+                R.string.csv_column_title_help,
+                "",
+                -1,
+                Unit,
+                false,
+            ),
             titleStatus = MappingStatus(emptyList(), false),
-            description = ColumnMapping("Description", "A longer note", "", -1, Unit, false),
+            description = ColumnMapping(
+                R.string.csv_column_description,
+                R.string.csv_column_description_help,
+                "",
+                -1,
+                Unit,
+                false,
+            ),
             descriptionStatus = MappingStatus(emptyList(), false),
         )
     } else {

@@ -7,6 +7,7 @@ import com.ivy.data.backup.BackupDataUseCase
 import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.db.dao.write.WriteSettingsDao
 import com.ivy.data.db.entity.SettingsEntity
+import com.ivy.domain.features.Features
 import com.ivy.domain.usecase.csv.ExportCsvUseCase
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
 import com.ivy.legacy.IvyWalletCtx
@@ -41,6 +42,7 @@ class SettingsViewModelTest : ComposeViewModelTest() {
     private val updateSettingsAct = mockk<UpdateSettingsAct>(relaxed = true)
     private val settingsWriter = mockk<WriteSettingsDao>(relaxed = true)
     private val exportCsvUseCase = mockk<ExportCsvUseCase>(relaxed = true)
+    private val features = mockk<Features>(relaxed = true)
     private val context = mockk<Context>(relaxed = true)
 
     private lateinit var viewModel: SettingsViewModel
@@ -70,6 +72,7 @@ class SettingsViewModelTest : ComposeViewModelTest() {
             updateSettingsAct = updateSettingsAct,
             settingsWriter = settingsWriter,
             exportCsvUseCase = exportCsvUseCase,
+            features = features,
             context = context,
         )
     }

@@ -239,7 +239,7 @@ fun InstructionStep(
 
 @Composable
 private fun ImportType.uploadButtonTitle(): String = when (this) {
-    ImportType.IVY -> "Upload Backup file"
+    ImportType.IVY -> stringResource(R.string.import_upload_backup)
     else -> stringResource(R.string.upload_csv_file)
 }
 

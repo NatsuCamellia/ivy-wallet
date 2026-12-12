@@ -9,12 +9,14 @@ internal fun IvyWalletSteps() {
     InstructionStep(
         number = 1,
         title = stringResource(R.string.export_data),
-        description = """
-            Settings > "Backup Data" (do NOT use "Export to CSV"!)
-        """.trimIndent(),
+        description = stringResource(
+            R.string.import_ivy_step_backup,
+            stringResource(R.string.backup_data),
+            stringResource(R.string.export_to_csv),
+        ),
     )
     UploadFileStep(
         stepNumber = 2,
-        text = "Upload Backup (ZIP/CSV/JSON) file",
+        text = stringResource(R.string.import_ivy_upload),
     )
 }

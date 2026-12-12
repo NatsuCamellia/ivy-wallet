@@ -42,7 +42,6 @@ import com.ivy.home.customerjourney.CustomerJourneyCardModel
 import com.ivy.legacy.data.AppBaseData
 import com.ivy.legacy.data.BufferInfo
 import com.ivy.legacy.data.LegacyDueSection
-import com.ivy.legacy.data.model.MainTab
 import com.ivy.legacy.data.model.Month
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.datamodel.Account
@@ -205,10 +204,6 @@ fun HomeUi(
                     currency = baseCurrency,
                     buffer = uiState.buffer.amount.toDouble()
                 )
-            },
-            onCategoriesClick = {
-                setMoreMenuExpanded(false)
-                ivyContext.selectMainTab(MainTab.CATEGORIES)
             },
         )
     }

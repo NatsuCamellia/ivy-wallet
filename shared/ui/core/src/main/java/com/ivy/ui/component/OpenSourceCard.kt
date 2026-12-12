@@ -18,7 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ivy.ui.R
 
-const val IvyWalletGitHubRepoUrl = "https://github.com/Ivy-Apps/ivy-wallet"
+const val IvyWalletGitHubRepoUrl = "https://github.com/NatsuCamellia/ivy-wallet"
 
 @Composable
 fun OpenSourceCard(

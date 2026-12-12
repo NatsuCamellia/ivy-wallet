@@ -65,7 +65,7 @@ fun AddOrEditTagModal(
             ActionSheet(
                 onDismiss = onDismiss,
                 modifier = modifier,
-                title = if (initialTag == null) "Tag Name" else "Edit Tag Name",
+                title = stringResource(if (initialTag == null) R.string.tag_name else R.string.edit_tag_name),
                 actions = { dismissSheet ->
                     if (initialTag != null) {
                         IconButton(onClick = { onTagDelete(initialTag) }) {
@@ -112,7 +112,7 @@ fun AddOrEditTagModal(
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp)
                         .focusRequester(titleFocus),
-                    label = { Text("Enter TagName") },
+                    label = { Text(stringResource(R.string.enter_tag_name)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
                         autoCorrect = true,

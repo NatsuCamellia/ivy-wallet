@@ -170,7 +170,7 @@ fun ShowTagModal(
     DeleteModal(
         visible = deleteTagModalVisible,
         title = stringResource(R.string.confirm_deletion),
-        description = "Are you sure you want to delete the following tag:\t'${selectedTag?.name?.value}' ?",
+        description = stringResource(R.string.delete_tag_confirmation, selectedTag?.name?.value.orEmpty()),
         dismiss = { deleteTagModalVisible = false }
     ) {
         if (selectedTag != null) {

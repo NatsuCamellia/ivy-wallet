@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -650,6 +651,9 @@ private fun SettingsGroup(
     }
 }
 
+/** Roomier than the list item default, whose rows looked cramped here. */
+private val SettingsRowPadding = PaddingValues(16.dp)
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun SettingsRow(
@@ -686,6 +690,7 @@ private fun SettingsRow(
             },
             shapes = shapes,
             colors = colors,
+            contentPadding = SettingsRowPadding,
             modifier = modifier
                 .semantics {
                     role = Role.Switch
@@ -701,6 +706,7 @@ private fun SettingsRow(
         SegmentedListItem(
             shapes = shapes,
             colors = colors,
+            contentPadding = SettingsRowPadding,
             modifier = modifier.then(item.modifier),
             leadingContent = leading,
             supportingContent = supporting,
@@ -711,6 +717,7 @@ private fun SettingsRow(
             onClick = item.onClick,
             shapes = shapes,
             colors = colors,
+            contentPadding = SettingsRowPadding,
             modifier = modifier.then(item.modifier),
             leadingContent = leading,
             supportingContent = supporting,

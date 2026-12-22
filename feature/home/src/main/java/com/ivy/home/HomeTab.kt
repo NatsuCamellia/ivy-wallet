@@ -474,7 +474,7 @@ private fun populatedHomeState(): HomeState {
 }
 
 /** Which Due section a screenshot of Home shows. */
-enum class HomeDuePreview { None, OverdueAndUpcoming, UpcomingOnly, CollapsedWithMore }
+enum class HomeDuePreview { None, OverdueAndUpcoming, UpcomingOnly, Collapsed }
 
 @Suppress("MagicNumber")
 private fun plannedHomeState(scenario: HomeDuePreview): HomeState {
@@ -502,11 +502,12 @@ private fun plannedHomeState(scenario: HomeDuePreview): HomeState {
     return when (scenario) {
         HomeDuePreview.None -> state
         HomeDuePreview.OverdueAndUpcoming -> state.copy(
-            upcoming = section(rent, freelance),
-            overdue = section(phone),
+            upcoming = section(rent, freelance, gym),
+            overdue = section(phone, internet),
+            dueExpanded = true,
         )
-        HomeDuePreview.UpcomingOnly -> state.copy(upcoming = section(rent, freelance))
-        HomeDuePreview.CollapsedWithMore -> state.copy(
+        HomeDuePreview.UpcomingOnly -> state.copy(upcoming = section(rent, freelance), dueExpanded = true)
+        HomeDuePreview.Collapsed -> state.copy(
             upcoming = section(rent, freelance, gym),
             overdue = section(phone, internet),
         )

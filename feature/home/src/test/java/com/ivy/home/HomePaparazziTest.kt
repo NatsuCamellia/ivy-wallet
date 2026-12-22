@@ -52,9 +52,9 @@ class HomePaparazziTest(
     }
 
     @Test
-    fun snapshotHomeDueCollapsedWithMore() {
+    fun snapshotHomeDueCollapsed() {
         snapshot(theme) {
-            HomeUiTest(theme == PaparazziTheme.Dark, due = HomeDuePreview.CollapsedWithMore)
+            HomeUiTest(theme == PaparazziTheme.Dark, due = HomeDuePreview.Collapsed)
         }
     }
 

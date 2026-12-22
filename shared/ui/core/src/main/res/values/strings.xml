@@ -461,8 +461,13 @@
     <string name="no_exchange_rates_for_search">No currency matches your search.</string>
     <string name="type_filter_all">All</string>
     <string name="due_title">Due</string>
-    <string name="due_show_all">Show all (%1$d)</string>
-    <string name="due_show_less">Show less</string>
+    <plurals name="due_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="due_overdue_count">%1$d overdue</string>
+    <string name="due_expand">Expand</string>
+    <string name="due_collapse">Collapse</string>
     <string name="net_worth_title">Net worth</string>
     <string name="net_worth_current">Current net worth</string>
     <string name="net_worth_range_1m">1M</string>

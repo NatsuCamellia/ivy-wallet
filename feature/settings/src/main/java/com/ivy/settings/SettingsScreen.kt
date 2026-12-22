@@ -70,6 +70,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.legacy.Theme
@@ -673,15 +675,23 @@ private fun SettingsRow(
 
     if (item.checked != null) {
         val haptics = LocalHapticFeedback.current
+        // The onClick overload, not the checked one: a checked item takes the selected container color
+        // and shape, and only the Switch should show the state.
         SegmentedListItem(
-            checked = item.checked,
-            onCheckedChange = {
-                haptics.performHapticFeedback(if (it) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
+            onClick = {
+                haptics.performHapticFeedback(
+                    if (item.checked) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn
+                )
                 item.onClick?.invoke()
             },
             shapes = shapes,
             colors = colors,
-            modifier = modifier.semantics { role = Role.Switch }.then(item.modifier),
+            modifier = modifier
+                .semantics {
+                    role = Role.Switch
+                    toggleableState = ToggleableState(item.checked)
+                }
+                .then(item.modifier),
             leadingContent = leading,
             trailingContent = { Switch(checked = item.checked, onCheckedChange = null) },
             supportingContent = supporting,

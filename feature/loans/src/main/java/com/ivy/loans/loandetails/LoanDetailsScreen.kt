@@ -86,6 +86,7 @@ import com.ivy.ui.component.BackButton
 import com.ivy.ui.time.LocalTimeFormatter
 import com.ivy.ui.time.TimeFormatter
 import com.ivy.ui.withFabClearance
+import com.ivy.ui.withTitleGap
 import com.ivy.wallet.domain.data.IvyCurrency
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -150,7 +151,7 @@ private fun UI(
                 .fillMaxSize()
                 .padding(horizontal = 16.dp)
                 .testTag("loan_details_lazy_column"),
-            contentPadding = innerPadding.withFabClearance(),
+            contentPadding = innerPadding.withTitleGap().withFabClearance(),
             verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
         ) {
             if (loan != null) {

@@ -70,6 +70,7 @@ import com.ivy.ui.time.LocalTimeConverter
 import com.ivy.ui.time.LocalTimeFormatter
 import com.ivy.ui.time.LocalTimeProvider
 import com.ivy.ui.withFabClearance
+import com.ivy.ui.withTitleGap
 import com.ivy.wallet.domain.data.TransactionHistoryDateDivider
 import com.ivy.wallet.domain.pure.data.IncomeExpensePair
 import kotlinx.collections.immutable.ImmutableList
@@ -154,7 +155,7 @@ fun HomeUi(
 
             period = uiState.period,
             listState = listState,
-            contentPadding = innerPadding.withFabClearance(),
+            contentPadding = innerPadding.withTitleGap(HomeTitleGap).withFabClearance(),
 
             baseData = uiState.baseData,
 

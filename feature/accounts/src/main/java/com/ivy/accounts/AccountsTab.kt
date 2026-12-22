@@ -61,6 +61,7 @@ import com.ivy.ui.component.transaction.TransactionAmountKind
 import com.ivy.ui.component.transaction.amountColor
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.ui.withFabClearance
+import com.ivy.ui.withTitleGap
 import kotlinx.collections.immutable.persistentListOf
 import java.util.UUID
 
@@ -115,7 +116,7 @@ private fun AccountsUi(
         AccountsList(
             state = state,
             listState = listState,
-            contentPadding = innerPadding.withFabClearance(),
+            contentPadding = innerPadding.withTitleGap().withFabClearance(),
             onHiddenBalanceClick = { onEvent(AccountsEvent.HiddenBalanceClick) },
         )
     }

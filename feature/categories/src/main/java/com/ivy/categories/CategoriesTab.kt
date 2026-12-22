@@ -83,6 +83,7 @@ import com.ivy.ui.time.LocalTimeConverter
 import com.ivy.ui.time.LocalTimeFormatter
 import com.ivy.ui.time.LocalTimeProvider
 import com.ivy.ui.withFabClearance
+import com.ivy.ui.withTitleGap
 import com.ivy.wallet.domain.data.SortOrder
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -136,7 +137,7 @@ private fun CategoriesUi(
         CategoriesList(
             state = state,
             listState = listState,
-            contentPadding = innerPadding.withFabClearance(),
+            contentPadding = innerPadding.withTitleGap().withFabClearance(),
             onSelectType = { onEvent(CategoriesScreenEvent.OnTypeSelected(it)) },
         )
     }

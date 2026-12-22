@@ -90,6 +90,7 @@ import com.ivy.ui.component.BackButton
 import com.ivy.ui.component.dialog.ProgressDialog
 import com.ivy.ui.component.dialog.RadioSelectionDialog
 import com.ivy.ui.component.dialog.TextInputDialog
+import com.ivy.ui.withTitleGap
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -193,7 +194,7 @@ private fun SettingsPageScaffold(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(key(page) { rememberScrollState() })
-                .padding(innerPadding)
+                .padding(innerPadding.withTitleGap())
                 .padding(horizontal = 16.dp)
                 .testTag("settings_lazy_column"),
         ) {

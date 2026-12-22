@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.ivyWalletCtx
@@ -38,6 +39,9 @@ import com.ivy.ui.time.LocalTimeFormatter
 import com.ivy.ui.time.LocalTimeProvider
 import kotlinx.collections.immutable.persistentListOf
 import kotlin.math.absoluteValue
+
+/** Home's title has the greeting above the Period, so it gets more space under it than [com.ivy.ui.TitleGap]. */
+internal val HomeTitleGap = 24.dp
 
 @Composable
 internal fun HomeTopBar(

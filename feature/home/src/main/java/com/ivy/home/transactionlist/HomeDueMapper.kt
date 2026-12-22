@@ -13,17 +13,14 @@ data class HomeDueRow(
 @Immutable
 data class HomeDue(
     val rows: List<HomeDueRow>,
-    val showAllCount: Int?,
+    val count: Int,
+    val overdueCount: Int,
     val showSkipAll: Boolean,
 )
 
-/** Collapsed Due shows at most this many rows. */
-const val HomeDueCollapsedRows = 3
-
 /**
- * The Due section: [overdue] rows first, then [upcoming]. Collapsed it keeps the first
- * [HomeDueCollapsedRows]; [HomeDue.showAllCount] is the total and is set whenever there are more
- * rows than that (the toggle reads "Show all" collapsed and collapses again when [expanded]).
+ * The Due section: [overdue] rows first, then [upcoming]. Its header toggles it; collapsed it shows
+ * no rows, only [HomeDue.count] and [HomeDue.overdueCount] in the header.
  * Skip all appears while anything is Overdue and skips just the Overdue ones.
  */
 fun mapHomeDue(
@@ -32,10 +29,10 @@ fun mapHomeDue(
     expanded: Boolean,
 ): HomeDue {
     val all = overdue.map { HomeDueRow(it, overdue = true) } + upcoming.map { HomeDueRow(it, overdue = false) }
-    val collapsible = all.size > HomeDueCollapsedRows
     return HomeDue(
-        rows = if (collapsible && !expanded) all.take(HomeDueCollapsedRows) else all,
-        showAllCount = all.size.takeIf { collapsible },
+        rows = if (expanded) all else emptyList(),
+        count = all.size,
+        overdueCount = overdue.size,
         showSkipAll = overdue.isNotEmpty(),
     )
 }

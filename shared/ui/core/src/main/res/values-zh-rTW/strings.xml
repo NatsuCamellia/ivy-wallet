@@ -403,8 +403,12 @@
     <string name="fiat_currencies">法定貨幣</string>
     <string name="type_filter_all">全部</string>
     <string name="due_title">待處理</string>
-    <string name="due_show_all">顯示全部 (%1$d)</string>
-    <string name="due_show_less">收合</string>
+    <plurals name="due_count">
+        <item quantity="other">%1$d 筆</item>
+    </plurals>
+    <string name="due_overdue_count">%1$d 筆逾期</string>
+    <string name="due_expand">展開</string>
+    <string name="due_collapse">收合</string>
     <string name="net_worth_title">淨資產</string>
     <string name="net_worth_current">目前淨資產</string>
     <string name="net_worth_range_1m">1個月</string>

@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -70,6 +71,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.legacy.Theme
@@ -90,6 +93,7 @@ import com.ivy.ui.component.BackButton
 import com.ivy.ui.component.dialog.ProgressDialog
 import com.ivy.ui.component.dialog.RadioSelectionDialog
 import com.ivy.ui.component.dialog.TextInputDialog
+import com.ivy.ui.withTitleGap
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -193,7 +197,7 @@ private fun SettingsPageScaffold(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(key(page) { rememberScrollState() })
-                .padding(innerPadding)
+                .padding(innerPadding.withTitleGap())
                 .padding(horizontal = 16.dp)
                 .testTag("settings_lazy_column"),
         ) {
@@ -647,6 +651,9 @@ private fun SettingsGroup(
     }
 }
 
+/** Roomier than the list item default, whose rows looked cramped here. */
+private val SettingsRowPadding = PaddingValues(16.dp)
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun SettingsRow(
@@ -672,15 +679,24 @@ private fun SettingsRow(
 
     if (item.checked != null) {
         val haptics = LocalHapticFeedback.current
+        // The onClick overload, not the checked one: a checked item takes the selected container color
+        // and shape, and only the Switch should show the state.
         SegmentedListItem(
-            checked = item.checked,
-            onCheckedChange = {
-                haptics.performHapticFeedback(if (it) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
+            onClick = {
+                haptics.performHapticFeedback(
+                    if (item.checked) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn
+                )
                 item.onClick?.invoke()
             },
             shapes = shapes,
             colors = colors,
-            modifier = modifier.semantics { role = Role.Switch }.then(item.modifier),
+            contentPadding = SettingsRowPadding,
+            modifier = modifier
+                .semantics {
+                    role = Role.Switch
+                    toggleableState = ToggleableState(item.checked)
+                }
+                .then(item.modifier),
             leadingContent = leading,
             trailingContent = { Switch(checked = item.checked, onCheckedChange = null) },
             supportingContent = supporting,
@@ -690,6 +706,7 @@ private fun SettingsRow(
         SegmentedListItem(
             shapes = shapes,
             colors = colors,
+            contentPadding = SettingsRowPadding,
             modifier = modifier.then(item.modifier),
             leadingContent = leading,
             supportingContent = supporting,
@@ -700,6 +717,7 @@ private fun SettingsRow(
             onClick = item.onClick,
             shapes = shapes,
             colors = colors,
+            contentPadding = SettingsRowPadding,
             modifier = modifier.then(item.modifier),
             leadingContent = leading,
             supportingContent = supporting,
